@@ -321,7 +321,7 @@ namespace Reporte_total_vtas
 
                 MiDataGrid.ClearSelection();
                 MiDataGrid.Update();
-                MiDataGrid.CurrentCell = dataGridView1.Rows[6].Cells[1];
+                MiDataGrid.CurrentCell = dataGridView1.Rows[Math.Min(6, dataGridView1.Rows.Count - 1)].Cells[1];
                 for(int i = 2; i < MiDataGrid.Rows.Count;i++)
                 {
                     MiDataGrid.Rows[i].Selected = true;
