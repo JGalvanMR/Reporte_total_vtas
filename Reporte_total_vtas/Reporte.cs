@@ -28695,7 +28695,7 @@ namespace Reporte_total_vtas
                 progressBar1.Visible = false;
                 label1.Visible = false;
                 if (dataGridView1.Rows.Count > 0)
-                  dataGridView1.CurrentCell = dataGridView1.Rows[6].Cells[1];                
+                  dataGridView1.CurrentCell = dataGridView1.Rows[Math.Min(6, dataGridView1.Rows.Count - 1)].Cells[1];                
             }
         }
 
