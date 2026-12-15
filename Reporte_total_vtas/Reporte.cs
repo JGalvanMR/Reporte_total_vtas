@@ -19708,9 +19708,9 @@ namespace Reporte_total_vtas
                         coun = dataGridView1.Rows.Count;
 
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());
                         semuni1 = Convert.ToString(uni1.ToString("###,###,###,###")).Trim();
                         sempre1 = Convert.ToString(pre1.ToString("###,###,###,##0.00")).Trim();
                         semimp1 = Convert.ToString(imp1.ToString("###,###,###,##0.00")).Trim();
@@ -19718,9 +19718,9 @@ namespace Reporte_total_vtas
                         if (totSem >= 2)
                         {
                             //semana 2                            
-                            uni2 = Convert.ToDouble(tem.Rows[i][7].ToString().Trim());
-                            pre2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                            imp2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
+                            uni2 = SafeDouble(tem.Rows[i][7].ToString().Trim());
+                            pre2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                            imp2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
                             semuni2 = Convert.ToString(uni2.ToString("###,###,###,###")).Trim();
                             sempre2 = Convert.ToString(pre2.ToString("###,###,###,##0.00")).Trim();
                             semimp2 = Convert.ToString(imp2.ToString("###,###,###,##0.00")).Trim();
@@ -19728,9 +19728,9 @@ namespace Reporte_total_vtas
                         //semana 3
                         if (totSem >= 3)
                         {
-                            uni3 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
-                            pre3 = Convert.ToDouble(tem.Rows[i][11].ToString().Trim());
-                            imp3 = Convert.ToDouble(tem.Rows[i][12].ToString().Trim());
+                            uni3 = SafeDouble(tem.Rows[i][10].ToString().Trim());
+                            pre3 = SafeDouble(tem.Rows[i][11].ToString().Trim());
+                            imp3 = SafeDouble(tem.Rows[i][12].ToString().Trim());
                             semuni3 = Convert.ToString(uni3.ToString("###,###,###,###")).Trim();
                             sempre3 = Convert.ToString(pre3.ToString("###,###,###,##0.00")).Trim();
                             semimp3 = Convert.ToString(imp3.ToString("###,###,###,##0.00")).Trim();
@@ -19738,18 +19738,18 @@ namespace Reporte_total_vtas
                         //semana 4
                         if (totSem >= 4)
                         {
-                            uni4 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                            pre4 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                            imp4 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                            uni4 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                            pre4 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                            imp4 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                             semuni4 = Convert.ToString(uni4.ToString("###,###,###,###")).Trim();
                             sempre4 = Convert.ToString(pre4.ToString("###,###,###,##0.00")).Trim();
                             semimp4 = Convert.ToString(imp4.ToString("###,###,###,##0.00")).Trim();
                         }
                         if (totSem >= 5)
                         {
-                            uni5 = Convert.ToDouble(tem.Rows[i][16].ToString().Trim());
-                            pre5 = Convert.ToDouble(tem.Rows[i][17].ToString().Trim());
-                            imp5 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
+                            uni5 = SafeDouble(tem.Rows[i][16].ToString().Trim());
+                            pre5 = SafeDouble(tem.Rows[i][17].ToString().Trim());
+                            imp5 = SafeDouble(tem.Rows[i][18].ToString().Trim());
                             semuni5 = Convert.ToString(uni5.ToString("###,###,###,###")).Trim();
                             sempre5 = Convert.ToString(pre5.ToString("###,###,###,##0.00")).Trim();
                             semimp5 = Convert.ToString(imp5.ToString("###,###,###,##0.00")).Trim();
@@ -19807,27 +19807,27 @@ namespace Reporte_total_vtas
                                 lintotunisem1 = 0; lintotimpsem1 = 0; lintotunisem2 = 0; lintotimpsem2 = 0; lintotunisem3 = 0; lintotimpsem3 = 0; lintotunisem4 = 0; lintotimpsem4 = 0; lintotunisem5 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
                                     if (totSem >= 2)
                                     {
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
                                     }
                                     if (totSem >= 3)
                                     {
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
                                     }
                                     if (totSem >= 4)
                                     {
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
                                     }
                                     if (totSem >= 5)
                                     {
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[18].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[18].ToString());
                                     }
                                     total_linea_unidades = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
                                     total_linea_importe = lintotimpsem1 + lintotimpsem2 + lintotimpsem3 + lintotimpsem4 + lintotimpsem5;
@@ -19886,27 +19886,27 @@ namespace Reporte_total_vtas
                                 total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                                 foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                 {
-                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[4].ToString());
-                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[6].ToString());
+                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[4].ToString());
+                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[6].ToString());
                                     if (totSem >= 2)
                                     {
-                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[7].ToString());
-                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[9].ToString());
+                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[7].ToString());
+                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[9].ToString());
                                     }
                                     if (totSem >= 3)
                                     {
-                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[10].ToString());
-                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[12].ToString());
+                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[10].ToString());
+                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[12].ToString());
                                     }
                                     if (totSem >= 4)
                                     {
-                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[13].ToString());
-                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[15].ToString());
+                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[13].ToString());
+                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[15].ToString());
                                     }
                                     if (totSem >= 5)
                                     {
-                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[16].ToString());
-                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[17].ToString());
+                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[16].ToString());
+                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[17].ToString());
                                     }
                                     total_linea_unidades = total_cnte_unidades_sem1 + total_cnte_unidades_sem2 + total_cnte_unidades_sem3 + total_cnte_unidades_sem4 + total_cnte_unidades_sem5;
                                     total_linea_importe = total_cnte_importe_sem1 + total_cnte_importe_sem2 + total_cnte_importe_sem3 + total_cnte_importe_sem4 + total_cnte_importe_sem5;
@@ -19992,16 +19992,16 @@ namespace Reporte_total_vtas
                                     lintotunisem1 = 0; lintotimpsem1 = 0; lintotunisem2 = 0; lintotimpsem2 = 0; lintotunisem3 = 0; lintotimpsem3 = 0; lintotunisem4 = 0; lintotimpsem4 = 0; lintotunisem5 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[18].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[18].ToString());
 
                                         total_linea_unidades = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
                                         total_linea_importe = lintotimpsem1 + lintotimpsem2 + lintotimpsem3 + lintotimpsem4 + lintotimpsem5;
@@ -20068,16 +20068,16 @@ namespace Reporte_total_vtas
                             lintotunisem1 = 0; lintotimpsem1 = 0; lintotunisem2 = 0; lintotimpsem2 = 0; lintotunisem3 = 0; lintotimpsem3 = 0; lintotunisem4 = 0; lintotimpsem4 = 0; lintotunisem5 = 0; lintotimpsem5 = 0;
                             foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[18].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[18].ToString());
                                 total_linea_unidades = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
                                 total_linea_importe = lintotimpsem1 + lintotimpsem2 + lintotimpsem3 + lintotimpsem4 + lintotimpsem5;
                             }
@@ -20123,16 +20123,16 @@ namespace Reporte_total_vtas
                             total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                             foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "'"))
                             {
-                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[4].ToString());
-                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[6].ToString());
-                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[7].ToString());
-                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[9].ToString());
-                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[10].ToString());
-                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[12].ToString());
-                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[13].ToString());
-                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[15].ToString());
-                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[16].ToString());
-                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[17].ToString());
+                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[4].ToString());
+                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[6].ToString());
+                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[7].ToString());
+                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[9].ToString());
+                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[10].ToString());
+                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[12].ToString());
+                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[13].ToString());
+                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[15].ToString());
+                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[16].ToString());
+                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[17].ToString());
                                 total_linea_unidades = total_cnte_unidades_sem1 + total_cnte_unidades_sem2 + total_cnte_unidades_sem3 + total_cnte_unidades_sem4 + total_cnte_unidades_sem5;
                                 total_linea_importe = total_cnte_importe_sem1 + total_cnte_importe_sem2 + total_cnte_importe_sem3 + total_cnte_importe_sem4 + total_cnte_importe_sem5;
                             }
@@ -20284,25 +20284,25 @@ namespace Reporte_total_vtas
 
                         coun = dataGridView1.Rows.Count;
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][7].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][7].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][11].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][12].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][10].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][11].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][12].ToString().Trim());
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][16].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][17].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][16].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][17].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][18].ToString().Trim());
 
                         semuni1 = Convert.ToString(uni1.ToString("###,###,###,###")).Trim();
                         sempre1 = Convert.ToString(pre1.ToString("###,###,###,##0.00")).Trim();
@@ -20373,16 +20373,16 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "' and linea = '" + tem.Rows[i - 1]["linea"].ToString() + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                                 }
                                 lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                                 lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -20430,16 +20430,16 @@ namespace Reporte_total_vtas
                                 total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                                 foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "'"))
                                 {
-                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[4].ToString());
-                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[6].ToString());
-                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[7].ToString());
-                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[9].ToString());
-                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[10].ToString());
-                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[12].ToString());
-                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[13].ToString());
-                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[15].ToString());
-                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[16].ToString());
-                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[18].ToString());
+                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[4].ToString());
+                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[6].ToString());
+                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[7].ToString());
+                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[9].ToString());
+                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[10].ToString());
+                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[12].ToString());
+                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[13].ToString());
+                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[15].ToString());
+                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[16].ToString());
+                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[18].ToString());
                                 }
 
                                 tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -20485,16 +20485,16 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                                 }
 
                                 total_uni_vend = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -20523,16 +20523,16 @@ namespace Reporte_total_vtas
                                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "' and linea = '" + tem.Rows[i - 1]["linea"].ToString() + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                                     }
                                     lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                                     lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -20580,16 +20580,16 @@ namespace Reporte_total_vtas
                                     total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                                     foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "'"))
                                     {
-                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[4].ToString());
-                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[6].ToString());
-                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[7].ToString());
-                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[9].ToString());
-                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[10].ToString());
-                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[12].ToString());
-                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[13].ToString());
-                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[15].ToString());
-                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[16].ToString());
-                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[18].ToString());
+                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[4].ToString());
+                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[6].ToString());
+                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[7].ToString());
+                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[9].ToString());
+                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[10].ToString());
+                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[12].ToString());
+                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[13].ToString());
+                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[15].ToString());
+                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[16].ToString());
+                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[18].ToString());
                                     }                                    
 
                                     tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -20647,16 +20647,16 @@ namespace Reporte_total_vtas
                                         lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                         foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "' and linea = '" + tem.Rows[i - 1]["linea"].ToString() + "'"))
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                                         }
                                         lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                                         lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -20726,16 +20726,16 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i]["cnte"].ToString() + "' and linea = '" + tem.Rows[i]["linea"].ToString() + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                             }
                             lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                             lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -20782,16 +20782,16 @@ namespace Reporte_total_vtas
                             total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i]["cnte"].ToString() + "'"))
                             {
-                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[4].ToString());
-                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[6].ToString());
-                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[7].ToString());
-                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[9].ToString());
-                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[10].ToString());
-                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[12].ToString());
-                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[13].ToString());
-                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[15].ToString());
-                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[16].ToString());
-                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[18].ToString());
+                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[4].ToString());
+                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[6].ToString());
+                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[7].ToString());
+                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[9].ToString());
+                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[10].ToString());
+                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[12].ToString());
+                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[13].ToString());
+                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[15].ToString());
+                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[16].ToString());
+                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[18].ToString());
                             }
 
                             tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -20835,16 +20835,16 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[17].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[17].ToString());
                             }
 
                             total_uni_vend = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -20861,16 +20861,16 @@ namespace Reporte_total_vtas
 
                     foreach (DataRow dr in tem.Rows)
                     {
-                        ttl_uni_vend_sem1 = ttl_uni_vend_sem1 + Convert.ToDouble(dr[4].ToString());
-                        ttl_imp_vend_sem1 = ttl_imp_vend_sem1 + Convert.ToDouble(dr[6].ToString());
-                        ttl_uni_vend_sem2 = ttl_uni_vend_sem2 + Convert.ToDouble(dr[7].ToString());
-                        ttl_imp_vend_sem2 = ttl_imp_vend_sem2 + Convert.ToDouble(dr[9].ToString());
-                        ttl_uni_vend_sem3 = ttl_uni_vend_sem3 + Convert.ToDouble(dr[10].ToString());
-                        ttl_imp_vend_sem3 = ttl_imp_vend_sem3 + Convert.ToDouble(dr[12].ToString());
-                        ttl_uni_vend_sem4 = ttl_uni_vend_sem4 + Convert.ToDouble(dr[13].ToString());
-                        ttl_imp_vend_sem4 = ttl_imp_vend_sem4 + Convert.ToDouble(dr[15].ToString());
-                        ttl_uni_vend_sem5 = ttl_uni_vend_sem5 + Convert.ToDouble(dr[16].ToString());
-                        ttl_imp_vend_sem5 = ttl_imp_vend_sem5 + Convert.ToDouble(dr[17].ToString());
+                        ttl_uni_vend_sem1 = ttl_uni_vend_sem1 + SafeDouble(dr[4].ToString());
+                        ttl_imp_vend_sem1 = ttl_imp_vend_sem1 + SafeDouble(dr[6].ToString());
+                        ttl_uni_vend_sem2 = ttl_uni_vend_sem2 + SafeDouble(dr[7].ToString());
+                        ttl_imp_vend_sem2 = ttl_imp_vend_sem2 + SafeDouble(dr[9].ToString());
+                        ttl_uni_vend_sem3 = ttl_uni_vend_sem3 + SafeDouble(dr[10].ToString());
+                        ttl_imp_vend_sem3 = ttl_imp_vend_sem3 + SafeDouble(dr[12].ToString());
+                        ttl_uni_vend_sem4 = ttl_uni_vend_sem4 + SafeDouble(dr[13].ToString());
+                        ttl_imp_vend_sem4 = ttl_imp_vend_sem4 + SafeDouble(dr[15].ToString());
+                        ttl_uni_vend_sem5 = ttl_uni_vend_sem5 + SafeDouble(dr[16].ToString());
+                        ttl_imp_vend_sem5 = ttl_imp_vend_sem5 + SafeDouble(dr[17].ToString());
                     }
 
                     total_cnte_unidades = ttl_uni_vend_sem1 + ttl_uni_vend_sem2 + ttl_uni_vend_sem3 + ttl_uni_vend_sem4 + ttl_uni_vend_sem5;
@@ -20958,9 +20958,9 @@ namespace Reporte_total_vtas
                         //semana 1
                         if (ChecarDouble(tem.Rows[i]["uni1"].ToString().Trim()) == true)
                         {
-                            uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                            uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                         }
                         else
                         {
@@ -20971,9 +20971,9 @@ namespace Reporte_total_vtas
                         //semana 2  
                         if (ChecarDouble(tem.Rows[i]["uni2"].ToString().Trim()) == true)
                         {
-                            uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                            pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                            imp2 = Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                            uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                            pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                            imp2 = SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                         }
                         else
                         {
@@ -20984,9 +20984,9 @@ namespace Reporte_total_vtas
                         //semana 3
                         if (ChecarDouble(tem.Rows[i]["uni3"].ToString().Trim()) == true)
                         {
-                            uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                            pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                            imp3 = Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                            uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                            pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                            imp3 = SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                         }
                         else
                         {
@@ -20997,9 +20997,9 @@ namespace Reporte_total_vtas
                         //semana 4
                         if (ChecarDouble(tem.Rows[i]["uni4"].ToString().Trim()) == true)
                         {
-                            uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                            pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                            imp4 = Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                            uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                            pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                            imp4 = SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                         }
                         else
                         {
@@ -21010,9 +21010,9 @@ namespace Reporte_total_vtas
                         //semana 5
                         if (ChecarDouble(tem.Rows[i]["uni4"].ToString().Trim()) == true)
                         {
-                            uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                            pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                            imp5 = Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                            uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                            pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                            imp5 = SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                         }
 
                         semuni1 = Convert.ToString(uni1.ToString("###,###,###,###")).Trim();
@@ -21085,8 +21085,8 @@ namespace Reporte_total_vtas
                                 {
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
                                     }
                                     else
                                     {
@@ -21096,8 +21096,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
                                     }
                                     else
                                     {
@@ -21107,8 +21107,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
                                     }
                                     else
                                     {
@@ -21118,8 +21118,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
                                     }
                                     else
                                     {
@@ -21129,8 +21129,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
                                     }
                                     else
                                     {
@@ -21181,8 +21181,8 @@ namespace Reporte_total_vtas
                                     //semana 1
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr["uni1"].ToString());
+                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr["mes1"].ToString());
                                     }
                                     else
                                     {
@@ -21193,8 +21193,8 @@ namespace Reporte_total_vtas
                                     //semana 2
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr["uni2"].ToString());
+                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr["mes2"].ToString());
                                     }
                                     else
                                     {
@@ -21204,8 +21204,8 @@ namespace Reporte_total_vtas
                                     //semana 3
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr["uni3"].ToString()); ;
-                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr["uni3"].ToString()); ;
+                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr["mes3"].ToString());
                                     }
                                     else
                                     {
@@ -21216,8 +21216,8 @@ namespace Reporte_total_vtas
                                     //semana 4
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr["uni4"].ToString());
+                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr["mes4"].ToString());
                                     }
                                     else
                                     {
@@ -21227,8 +21227,8 @@ namespace Reporte_total_vtas
                                     //semana 5
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr["uni5"].ToString());
+                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr["mes5"].ToString());
                                     }
                                     else
                                     {
@@ -21314,8 +21314,8 @@ namespace Reporte_total_vtas
                                     {
                                         if (ChecarDouble(dr["uni1"].ToString()) == true)
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
                                         }
                                         else
                                         {
@@ -21324,8 +21324,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni2"].ToString()) == true)
                                         {
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
                                         }
                                         else
                                         {
@@ -21334,8 +21334,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni3"].ToString()) == true)
                                         {
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
                                         }
                                         else
                                         {
@@ -21344,8 +21344,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni4"].ToString()) == true)
                                         {
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
                                         }
                                         else
                                         {
@@ -21354,8 +21354,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni5"].ToString()) == true)
                                         {
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
                                         }
                                         else
                                         {
@@ -21429,8 +21429,8 @@ namespace Reporte_total_vtas
                             {
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
                                 }
                                 else
                                 {
@@ -21439,8 +21439,8 @@ namespace Reporte_total_vtas
                                 }
                                 if (ChecarDouble(dr["uni2"].ToString()) == true)
                                 {
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
                                 }
                                 else
                                 {
@@ -21449,8 +21449,8 @@ namespace Reporte_total_vtas
                                 }
                                 if (ChecarDouble(dr["uni3"].ToString()) == true)
                                 {
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
                                 }
                                 else
                                 {
@@ -21459,8 +21459,8 @@ namespace Reporte_total_vtas
                                 }
                                 if (ChecarDouble(dr["uni4"].ToString()) == true)
                                 {
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
                                 }
                                 else
                                 {
@@ -21469,8 +21469,8 @@ namespace Reporte_total_vtas
                                 }
                                 if (ChecarDouble(dr["uni5"].ToString()) == true)
                                 {
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
                                 }
                                 else
                                 {
@@ -21522,8 +21522,8 @@ namespace Reporte_total_vtas
                                 //semana 1
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr["uni1"].ToString());
+                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr["mes1"].ToString());
                                 }
                                 else
                                 {
@@ -21534,8 +21534,8 @@ namespace Reporte_total_vtas
                                 //semana 2
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr["uni2"].ToString());
+                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr["mes2"].ToString());
                                 }
                                 else
                                 {
@@ -21545,8 +21545,8 @@ namespace Reporte_total_vtas
                                 //semana 3
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr["uni3"].ToString()); ;
-                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr["uni3"].ToString()); ;
+                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr["mes3"].ToString());
                                 }
                                 else
                                 {
@@ -21557,8 +21557,8 @@ namespace Reporte_total_vtas
                                 //semana 4
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr["uni4"].ToString());
+                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr["mes4"].ToString());
                                 }
                                 else
                                 {
@@ -21568,8 +21568,8 @@ namespace Reporte_total_vtas
                                 //semana 5
                                 if (ChecarDouble(dr["uni1"].ToString()) == true)
                                 {
-                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr["uni5"].ToString());
+                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr["mes5"].ToString());
                                 }
                                 else
                                 {
@@ -21721,9 +21721,9 @@ namespace Reporte_total_vtas
                         //semana 1
                         if (ChecarDouble(tem.Rows[i]["uni1"].ToString().Trim()) == true)
                         {
-                            uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                            uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                         }
                         else
                         {
@@ -21734,9 +21734,9 @@ namespace Reporte_total_vtas
                         //semana 2  
                         if (ChecarDouble(tem.Rows[i]["uni2"].ToString().Trim()) == true)
                         {
-                            uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                            pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                            imp2 = Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                            uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                            pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                            imp2 = SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                         }
                         else
                         {
@@ -21747,9 +21747,9 @@ namespace Reporte_total_vtas
                         //semana 3
                         if (ChecarDouble(tem.Rows[i]["uni3"].ToString().Trim()) == true)
                         {
-                            uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                            pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                            imp3 = Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                            uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                            pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                            imp3 = SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                         }
                         else
                         {
@@ -21760,9 +21760,9 @@ namespace Reporte_total_vtas
                         //semana 4
                         if (ChecarDouble(tem.Rows[i]["uni4"].ToString().Trim()) == true)
                         {
-                            uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                            pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                            imp4 = Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                            uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                            pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                            imp4 = SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                         }
                         else
                         {
@@ -21773,9 +21773,9 @@ namespace Reporte_total_vtas
                         //semana 5
                         if (ChecarDouble(tem.Rows[i]["uni4"].ToString().Trim()) == true)
                         {
-                            uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                            pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                            imp5 = Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                            uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                            pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                            imp5 = SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                         }
 
                         semuni1 = Convert.ToString(uni1.ToString("###,###,###,###")).Trim();
@@ -21849,8 +21849,8 @@ namespace Reporte_total_vtas
                                 {
                                     if (ChecarDouble(dr["uni1"].ToString()) == true)
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
                                     }
                                     else
                                     {
@@ -21859,8 +21859,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni2"].ToString()) == true)
                                     {
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
                                     }
                                     else
                                     {
@@ -21869,8 +21869,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni3"].ToString()) == true)
                                     {
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
                                     }
                                     else
                                     {
@@ -21879,8 +21879,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni4"].ToString()) == true)
                                     {
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
                                     }
                                     else
                                     {
@@ -21889,8 +21889,8 @@ namespace Reporte_total_vtas
                                     }
                                     if (ChecarDouble(dr["uni5"].ToString()) == true)
                                     {
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
                                     }
                                     else
                                     {
@@ -21941,16 +21941,16 @@ namespace Reporte_total_vtas
                                 total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                                 foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "'"))
                                 {
-                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[3].ToString());
-                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[5].ToString());
-                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[8].ToString());
-                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[10].ToString());
-                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[13].ToString());
-                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[15].ToString());
-                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[18].ToString());
-                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[20].ToString());
-                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[23].ToString());
-                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[25].ToString());
+                                    total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[3].ToString());
+                                    total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[5].ToString());
+                                    total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[8].ToString());
+                                    total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[10].ToString());
+                                    total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[13].ToString());
+                                    total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[15].ToString());
+                                    total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[18].ToString());
+                                    total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[20].ToString());
+                                    total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[23].ToString());
+                                    total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[25].ToString());
                                 }
 
                                 tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -21993,16 +21993,16 @@ namespace Reporte_total_vtas
                                 total_imp_vend = 0; total_imp_vend_sem1 = 0; total_imp_vend_sem2 = 0; total_imp_vend_sem3 = 0; total_imp_vend_sem4 = 0; total_imp_vend_sem5 = 0;
                                 foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "'"))
                                 {
-                                    total_uni_vend_sem1 = total_uni_vend_sem1 + Convert.ToDouble(dr[3].ToString());
-                                    total_imp_vend_sem1 = total_imp_vend_sem1 + Convert.ToDouble(dr[5].ToString());
-                                    total_uni_vend_sem2 = total_uni_vend_sem2 + Convert.ToDouble(dr[8].ToString());
-                                    total_imp_vend_sem2 = total_imp_vend_sem2 + Convert.ToDouble(dr[10].ToString());
-                                    total_uni_vend_sem3 = total_uni_vend_sem3 + Convert.ToDouble(dr[13].ToString());
-                                    total_imp_vend_sem3 = total_imp_vend_sem3 + Convert.ToDouble(dr[15].ToString());
-                                    total_uni_vend_sem4 = total_uni_vend_sem4 + Convert.ToDouble(dr[18].ToString());
-                                    total_imp_vend_sem4 = total_imp_vend_sem4 + Convert.ToDouble(dr[20].ToString());
-                                    total_uni_vend_sem5 = total_uni_vend_sem5 + Convert.ToDouble(dr[23].ToString());
-                                    total_imp_vend_sem5 = total_imp_vend_sem5 + Convert.ToDouble(dr[25].ToString());
+                                    total_uni_vend_sem1 = total_uni_vend_sem1 + SafeDouble(dr[3].ToString());
+                                    total_imp_vend_sem1 = total_imp_vend_sem1 + SafeDouble(dr[5].ToString());
+                                    total_uni_vend_sem2 = total_uni_vend_sem2 + SafeDouble(dr[8].ToString());
+                                    total_imp_vend_sem2 = total_imp_vend_sem2 + SafeDouble(dr[10].ToString());
+                                    total_uni_vend_sem3 = total_uni_vend_sem3 + SafeDouble(dr[13].ToString());
+                                    total_imp_vend_sem3 = total_imp_vend_sem3 + SafeDouble(dr[15].ToString());
+                                    total_uni_vend_sem4 = total_uni_vend_sem4 + SafeDouble(dr[18].ToString());
+                                    total_imp_vend_sem4 = total_imp_vend_sem4 + SafeDouble(dr[20].ToString());
+                                    total_uni_vend_sem5 = total_uni_vend_sem5 + SafeDouble(dr[23].ToString());
+                                    total_imp_vend_sem5 = total_imp_vend_sem5 + SafeDouble(dr[25].ToString());
                                 }
 
                                 total_uni_vend = total_uni_vend_sem1 + total_uni_vend_sem2 + total_uni_vend_sem3 + total_uni_vend_sem4 + total_uni_vend_sem5;
@@ -22053,8 +22053,8 @@ namespace Reporte_total_vtas
                                     {
                                         if (ChecarDouble(dr["uni1"].ToString()) == true)
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
                                         }
                                         else
                                         {
@@ -22063,8 +22063,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni2"].ToString()) == true)
                                         {
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
                                         }
                                         else
                                         {
@@ -22073,8 +22073,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni3"].ToString()) == true)
                                         {
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
                                         }
                                         else
                                         {
@@ -22083,8 +22083,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni4"].ToString()) == true)
                                         {
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
                                         }
                                         else
                                         {
@@ -22093,8 +22093,8 @@ namespace Reporte_total_vtas
                                         }
                                         if (ChecarDouble(dr["uni5"].ToString()) == true)
                                         {
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
                                         }
                                         else
                                         {
@@ -22145,16 +22145,16 @@ namespace Reporte_total_vtas
                                     total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                                     foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "'"))
                                     {
-                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[3].ToString());
-                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[5].ToString());
-                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[8].ToString());
-                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[10].ToString());
-                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[13].ToString());
-                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[15].ToString());
-                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[18].ToString());
-                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[20].ToString());
-                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[23].ToString());
-                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[25].ToString());
+                                        total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[3].ToString());
+                                        total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[5].ToString());
+                                        total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[8].ToString());
+                                        total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[10].ToString());
+                                        total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[13].ToString());
+                                        total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[15].ToString());
+                                        total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[18].ToString());
+                                        total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[20].ToString());
+                                        total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[23].ToString());
+                                        total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[25].ToString());
                                     }
                                     
                                     tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -22216,16 +22216,16 @@ namespace Reporte_total_vtas
                                         lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                         foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i - 1]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i - 1]["cnte"].ToString() + "' and linea = '" + tem.Rows[i - 1]["linea"].ToString() + "'"))
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[3].ToString());
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[5].ToString());
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[8].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[10].ToString());
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[13].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[15].ToString());
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[18].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[20].ToString());
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[23].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[25].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(dr[3].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[5].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(dr[8].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[10].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(dr[13].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[15].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(dr[18].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[20].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(dr[23].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[25].ToString());
                                         }
                                         lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                                         lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -22294,16 +22294,16 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i]["cnte"].ToString() + "' and linea = '" + tem.Rows[i]["linea"].ToString() + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[3].ToString());
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[5].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[8].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[10].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[13].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[15].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[18].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[20].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[23].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[25].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr[3].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[5].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr[8].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[10].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr[13].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[15].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr[18].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[20].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr[23].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[25].ToString());
                             }
                             lintotuni1 = Convert.ToString(lintotunisem1.ToString("###,###,###"));
                             lintotimp1 = Convert.ToString(lintotimpsem1.ToString("###,###,##0.00"));
@@ -22348,16 +22348,16 @@ namespace Reporte_total_vtas
                             total_cnte_importe_sem1 = 0; total_cnte_importe_sem2 = 0; total_cnte_importe_sem3 = 0; total_cnte_importe_sem4 = 0; total_cnte_importe_sem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "' and cnte = '" + tem.Rows[i]["cnte"].ToString() + "'"))
                             {
-                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + Convert.ToDouble(dr[3].ToString());
-                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + Convert.ToDouble(dr[5].ToString());
-                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + Convert.ToDouble(dr[8].ToString());
-                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + Convert.ToDouble(dr[10].ToString());
-                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + Convert.ToDouble(dr[13].ToString());
-                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + Convert.ToDouble(dr[15].ToString());
-                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + Convert.ToDouble(dr[18].ToString());
-                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + Convert.ToDouble(dr[20].ToString());
-                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + Convert.ToDouble(dr[23].ToString());
-                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + Convert.ToDouble(dr[25].ToString());
+                                total_cnte_unidades_sem1 = total_cnte_unidades_sem1 + SafeDouble(dr[3].ToString());
+                                total_cnte_importe_sem1 = total_cnte_importe_sem1 + SafeDouble(dr[5].ToString());
+                                total_cnte_unidades_sem2 = total_cnte_unidades_sem2 + SafeDouble(dr[8].ToString());
+                                total_cnte_importe_sem2 = total_cnte_importe_sem2 + SafeDouble(dr[10].ToString());
+                                total_cnte_unidades_sem3 = total_cnte_unidades_sem3 + SafeDouble(dr[13].ToString());
+                                total_cnte_importe_sem3 = total_cnte_importe_sem3 + SafeDouble(dr[15].ToString());
+                                total_cnte_unidades_sem4 = total_cnte_unidades_sem4 + SafeDouble(dr[18].ToString());
+                                total_cnte_importe_sem4 = total_cnte_importe_sem4 + SafeDouble(dr[20].ToString());
+                                total_cnte_unidades_sem5 = total_cnte_unidades_sem5 + SafeDouble(dr[23].ToString());
+                                total_cnte_importe_sem5 = total_cnte_importe_sem5 + SafeDouble(dr[25].ToString());
                             }
 
                             tot_cnte_imp_sem1 = Convert.ToString(total_cnte_importe_sem1.ToString("###,###,###,##0.00"));
@@ -22400,16 +22400,16 @@ namespace Reporte_total_vtas
                             total_imp_vend = 0; total_imp_vend_sem1 = 0; total_imp_vend_sem2 = 0; total_imp_vend_sem3 = 0; total_imp_vend_sem4 = 0; total_imp_vend_sem5 = 0;
                             foreach (DataRow dr in tem.Select("vendedor = '" + tem.Rows[i]["vendedor"].ToString() + "'"))
                             {
-                                total_uni_vend_sem1 = total_uni_vend_sem1 + Convert.ToDouble(dr[3].ToString());
-                                total_imp_vend_sem1 = total_imp_vend_sem1 + Convert.ToDouble(dr[5].ToString());
-                                total_uni_vend_sem2 = total_uni_vend_sem2 + Convert.ToDouble(dr[8].ToString());
-                                total_imp_vend_sem2 = total_imp_vend_sem2 + Convert.ToDouble(dr[10].ToString());
-                                total_uni_vend_sem3 = total_uni_vend_sem3 + Convert.ToDouble(dr[13].ToString());
-                                total_imp_vend_sem3 = total_imp_vend_sem3 + Convert.ToDouble(dr[15].ToString());
-                                total_uni_vend_sem4 = total_uni_vend_sem4 + Convert.ToDouble(dr[18].ToString());
-                                total_imp_vend_sem4 = total_imp_vend_sem4 + Convert.ToDouble(dr[20].ToString());
-                                total_uni_vend_sem5 = total_uni_vend_sem5 + Convert.ToDouble(dr[23].ToString());
-                                total_imp_vend_sem5 = total_imp_vend_sem5 + Convert.ToDouble(dr[25].ToString());
+                                total_uni_vend_sem1 = total_uni_vend_sem1 + SafeDouble(dr[3].ToString());
+                                total_imp_vend_sem1 = total_imp_vend_sem1 + SafeDouble(dr[5].ToString());
+                                total_uni_vend_sem2 = total_uni_vend_sem2 + SafeDouble(dr[8].ToString());
+                                total_imp_vend_sem2 = total_imp_vend_sem2 + SafeDouble(dr[10].ToString());
+                                total_uni_vend_sem3 = total_uni_vend_sem3 + SafeDouble(dr[13].ToString());
+                                total_imp_vend_sem3 = total_imp_vend_sem3 + SafeDouble(dr[15].ToString());
+                                total_uni_vend_sem4 = total_uni_vend_sem4 + SafeDouble(dr[18].ToString());
+                                total_imp_vend_sem4 = total_imp_vend_sem4 + SafeDouble(dr[20].ToString());
+                                total_uni_vend_sem5 = total_uni_vend_sem5 + SafeDouble(dr[23].ToString());
+                                total_imp_vend_sem5 = total_imp_vend_sem5 + SafeDouble(dr[25].ToString());
                             }
 
                             total_uni_vend = total_uni_vend_sem1 + total_uni_vend_sem2 + total_uni_vend_sem3 + total_uni_vend_sem4 + total_uni_vend_sem5;
@@ -22484,27 +22484,27 @@ namespace Reporte_total_vtas
                         nomb_cnte = tem.Rows[i]["nombrec"].ToString().Trim();                        
                         nomlinea = tem.Rows[i]["lin_nombre"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
-                        uni1 = Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
                         moneda = Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim());
                         if ((Reporte_total_vtas.opcion == "sncomparativoexp"))
                         {
-                            //pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString()) / Convert.ToDouble(tem.Rows[i]["unidades"].ToString());
+                            //pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["totusd"].ToString()) / SafeDouble(tem.Rows[i]["unidades"].ToString());
                         }
                         else
                         {
                             if ((Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "EUROS"))
                             {
-                                //pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
-                                pre1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString()) / Convert.ToDouble(tem.Rows[i]["unidades"].ToString());
-                                imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                                //pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                                pre1 = SafeDouble(tem.Rows[i]["totusd"].ToString()) / SafeDouble(tem.Rows[i]["unidades"].ToString());
+                                imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
                             }
                             if (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "PESOS")
                             {
-                                //pre1 = Convert.ToDouble(tem.Rows[i]["precmn"].ToString().Trim());
-                                pre1 = Convert.ToDouble(tem.Rows[i]["totmn"].ToString()) / Convert.ToDouble(tem.Rows[i]["unidades"].ToString());
-                                imp1 = Convert.ToDouble(tem.Rows[i]["totmn"].ToString().Trim());
+                                //pre1 = SafeDouble(tem.Rows[i]["precmn"].ToString().Trim());
+                                pre1 = SafeDouble(tem.Rows[i]["totmn"].ToString()) / SafeDouble(tem.Rows[i]["unidades"].ToString());
+                                imp1 = SafeDouble(tem.Rows[i]["totmn"].ToString().Trim());
                             }
                         }
                         if (i == 0)
@@ -22524,18 +22524,18 @@ namespace Reporte_total_vtas
                                 {
                                     if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
                                     }
                                     else
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
 
                                         if ((Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "EUROS"))
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
 
                                         if (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "PESOS")
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(dr["totmn"].ToString());
                                     }
                                 }
                                 dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: "+ Convert.ToString(tem.Rows[i - 1]["lin_nombre"].ToString()), total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
@@ -22546,18 +22546,18 @@ namespace Reporte_total_vtas
                                 {
                                     if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                     {
-                                        total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                        total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                        total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
+                                        total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
                                     }
                                     else
                                     {
-                                        total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                        total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
 
                                         if ((Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "EUROS"))
-                                            total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                            total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
 
                                         if (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "PESOS")
-                                            total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                            total_cnte_importe = total_cnte_importe + SafeDouble(dr["totmn"].ToString());
                                     }
                                 }
                                 coun = dataGridView1.Rows.Count;
@@ -22571,13 +22571,13 @@ namespace Reporte_total_vtas
                                 {
                                     if (dr["um_clave"].ToString().Trim() == "PESOS")
                                     {
-                                        total_moneda_imp = total_moneda_imp + Convert.ToDouble(dr["totmn"].ToString());
+                                        total_moneda_imp = total_moneda_imp + SafeDouble(dr["totmn"].ToString());
                                     }
                                     if ((dr["um_clave"].ToString().Trim() == "USD") || (dr["um_clave"].ToString().Trim() == "EUROS"))
                                     {
-                                        total_moneda_imp = total_moneda_imp + Convert.ToDouble(dr["totusd"].ToString());
+                                        total_moneda_imp = total_moneda_imp + SafeDouble(dr["totusd"].ToString());
                                     }
-                                    total_moneda_cajas = total_moneda_cajas + Convert.ToDouble(dr["unidades"].ToString());
+                                    total_moneda_cajas = total_moneda_cajas + SafeDouble(dr["unidades"].ToString());
                                 }
 
                                 dataGridView1.Rows.Insert(coun, "", "TOTAL POR MONEDA: "+ Convert.ToString(tem.Rows[i-1]["um_clave"].ToString().Trim()), total_moneda_cajas.ToString("###,###,###,###"), "", total_moneda_imp.ToString("###,###,###,###.00"));
@@ -22598,18 +22598,18 @@ namespace Reporte_total_vtas
                                     {
                                         if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                         {
-                                            total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                            total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
                                         }
                                         else
                                         {
-                                            total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                            total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
 
                                             if ((Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "EUROS"))
-                                                total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                                total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
 
                                             if (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "PESOS")
-                                                total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                                total_linea_importe = total_linea_importe + SafeDouble(dr["totmn"].ToString());
                                         }
                                     }
                                     dataGridView1.Rows.Insert(coun,"",  "TOTAL POR LÍNEA: "+ Convert.ToString(tem.Rows[i - 1]["lin_nombre"].ToString()), total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
@@ -22620,18 +22620,18 @@ namespace Reporte_total_vtas
                                     {
                                         if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                         {
-                                            total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                            total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                            total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
+                                            total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
                                         }
                                         else
                                         {
-                                            total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                            total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
 
                                             if ((Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "EUROS"))
-                                                total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                                total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
 
                                             if (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "PESOS")
-                                                total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                                total_cnte_importe = total_cnte_importe + SafeDouble(dr["totmn"].ToString());
                                         }
                                     }
                                     unidades_fila = unidades_fila + total_cnte_unidades;
@@ -22655,18 +22655,18 @@ namespace Reporte_total_vtas
                                         {
                                             if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                             {
-                                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                                total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                                total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
+                                                total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
                                             }
                                             else
                                             {
-                                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                                total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
 
                                                 if ((Convert.ToString(tem.Rows[i- 1]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i-1]["um_clave"].ToString().Trim()) == "EUROS"))
-                                                    total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                                    total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
 
                                                 if (Convert.ToString(tem.Rows[i - 1]["um_clave"].ToString().Trim()) == "PESOS")
-                                                    total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                                    total_linea_importe = total_linea_importe + SafeDouble(dr["totmn"].ToString());
                                             }
                                         }
                                         dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: "+ Convert.ToString(tem.Rows[i - 1]["lin_nombre"].ToString()), total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
@@ -22690,18 +22690,18 @@ namespace Reporte_total_vtas
                             {
                                 if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
                                 }
                                 else
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(dr["unidades"].ToString());
 
                                     if ((Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "EUROS"))
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(dr["totusd"].ToString());
 
                                     if (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "PESOS")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(dr["totmn"].ToString());
                                 }
                             }
                             dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: "+ Convert.ToString(tem.Rows[i]["lin_nombre"].ToString()), total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
@@ -22712,18 +22712,18 @@ namespace Reporte_total_vtas
                             {
                                 if (Reporte_total_vtas.opcion == "sncomparativoexp")
                                 {
-                                    total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
-                                    total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                    total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
+                                    total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
                                 }
                                 else
                                 {
-                                    total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr["unidades"].ToString());
+                                    total_cnte_unidades = total_cnte_unidades + SafeDouble(dr["unidades"].ToString());
 
                                     if ((Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "USD") || (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "EUROS"))
-                                        total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totusd"].ToString());
+                                        total_cnte_importe = total_cnte_importe + SafeDouble(dr["totusd"].ToString());
 
                                     if (Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()) == "PESOS")
-                                        total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr["totmn"].ToString());
+                                        total_cnte_importe = total_cnte_importe + SafeDouble(dr["totmn"].ToString());
                                 }
                             }
                             coun = dataGridView1.Rows.Count;
@@ -22735,13 +22735,13 @@ namespace Reporte_total_vtas
                             {
                                 if (dr["um_clave"].ToString().Trim() == "PESOS")
                                 {
-                                    total_moneda_imp = total_moneda_imp + Convert.ToDouble(dr["totmn"].ToString());
+                                    total_moneda_imp = total_moneda_imp + SafeDouble(dr["totmn"].ToString());
                                 }
                                 if ((dr["um_clave"].ToString().Trim() == "USD") || (dr["um_clave"].ToString().Trim() == "EUROS"))
                                 {
-                                    total_moneda_imp = total_moneda_imp + Convert.ToDouble(dr["totusd"].ToString());
+                                    total_moneda_imp = total_moneda_imp + SafeDouble(dr["totusd"].ToString());
                                 }
-                                total_moneda_cajas = total_moneda_cajas + Convert.ToDouble(dr["unidades"].ToString());
+                                total_moneda_cajas = total_moneda_cajas + SafeDouble(dr["unidades"].ToString());
                             }
                             dataGridView1.Rows.Insert(coun,"",  "TOTAL POR MONEDA: " + Convert.ToString(tem.Rows[i]["um_clave"].ToString().Trim()), total_moneda_cajas.ToString("###,###,###,###"), "", total_moneda_imp.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun].DefaultCellStyle.BackColor = Color.LightBlue;
@@ -22795,16 +22795,16 @@ namespace Reporte_total_vtas
                         vendedor = tem.Rows[i]["vendedor"].ToString().Trim();
                         
                         coun = dataGridView1.Rows.Count;
-                        uni1 = Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
                         if (tem.Rows[i]["um_clave"].ToString().Trim() == "PESOS")
                         {                            
-                            pre1 = Convert.ToDouble(tem.Rows[i]["precmn"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["totmn"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["precmn"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["totmn"].ToString().Trim());
                         }
                         if ((tem.Rows[i]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i]["um_clave"].ToString().Trim() == "EUROS"))
                         {                            
-                            pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
                         }
 
                         if (coun == 0)
@@ -22824,11 +22824,11 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 {
-                                    total_linea_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                    total_linea_unidades += SafeDouble(row["unidades"].ToString());
                                     if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                        total_linea_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                        total_linea_importe += SafeDouble(row["totusd"].ToString().Trim());
                                     if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                        total_linea_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                        total_linea_importe += SafeDouble(row["totmn"].ToString().Trim());
                                 }
                                 dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                 dataGridView1.Rows[coun].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -22837,11 +22837,11 @@ namespace Reporte_total_vtas
                                 total_cnte_unidades = 0; total_cnte_importe = 0;
                                 foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                 {
-                                    total_cnte_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                    total_cnte_unidades += SafeDouble(row["unidades"].ToString());
                                     if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                        total_cnte_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                        total_cnte_importe += SafeDouble(row["totusd"].ToString().Trim());
                                     if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                        total_cnte_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                        total_cnte_importe += SafeDouble(row["totmn"].ToString().Trim());
                                 }
 
                                 dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR CLIENTE : " + total_cnte_unidades.ToString("###,###,###,###"), "", total_cnte_importe.ToString("###,###,###,###.00"));
@@ -22851,11 +22851,11 @@ namespace Reporte_total_vtas
                                 total_uni_vend = 0; total_imp_vend = 0;
                                 foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "'"))
                                 {
-                                    total_uni_vend += Convert.ToDouble(row["unidades"].ToString());
+                                    total_uni_vend += SafeDouble(row["unidades"].ToString());
                                     if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                        total_imp_vend += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                        total_imp_vend += SafeDouble(row["totusd"].ToString().Trim());
                                     if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                        total_imp_vend += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                        total_imp_vend += SafeDouble(row["totmn"].ToString().Trim());
                                 }
 
                                 dataGridView1.Rows.Insert(coun + 2, "", "*** TOTAL POR VENDEDOR : " + total_uni_vend.ToString("###,###,###,###"), "", total_imp_vend.ToString("###,###,###,###.00"));
@@ -22865,11 +22865,11 @@ namespace Reporte_total_vtas
                                 total_moneda_cajas = 0; total_moneda_imp = 0;
                                 foreach (DataRow row in tem.Select("um_clave= '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "'"))
                                 {
-                                    total_moneda_cajas += Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                                    total_moneda_cajas += SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
                                     if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                        total_moneda_imp += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                        total_moneda_imp += SafeDouble(row["totusd"].ToString().Trim());
                                     if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                        total_moneda_imp += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                        total_moneda_imp += SafeDouble(row["totmn"].ToString().Trim());
                                 }
                                 dataGridView1.Rows.Insert(coun + 3, "", "TOTAL POR MONEDA: " + total_moneda_cajas.ToString("###,###,###,###"), "", total_moneda_imp.ToString("###,###,###,###.00"));
                                 dataGridView1.Rows[coun + 3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -22891,11 +22891,11 @@ namespace Reporte_total_vtas
                                     total_linea_unidades = 0; total_linea_importe = 0;
                                     foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     {
-                                        total_linea_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                        total_linea_unidades += SafeDouble(row["unidades"].ToString());
                                         if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                            total_linea_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                            total_linea_importe += SafeDouble(row["totusd"].ToString().Trim());
                                         if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                            total_linea_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                            total_linea_importe += SafeDouble(row["totmn"].ToString().Trim());
                                     }
                                     dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                     dataGridView1.Rows[coun].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -22904,11 +22904,11 @@ namespace Reporte_total_vtas
                                     total_cnte_unidades = 0; total_cnte_importe = 0;
                                     foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                     {
-                                        total_cnte_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                        total_cnte_unidades += SafeDouble(row["unidades"].ToString());
                                         if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                            total_cnte_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                            total_cnte_importe += SafeDouble(row["totusd"].ToString().Trim());
                                         if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                            total_cnte_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                            total_cnte_importe += SafeDouble(row["totmn"].ToString().Trim());
                                     }
 
                                     dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR CLIENTE : " + total_cnte_unidades.ToString("###,###,###,###"), "", total_cnte_importe.ToString("###,###,###,###.00"));
@@ -22918,11 +22918,11 @@ namespace Reporte_total_vtas
                                     total_uni_vend = 0; total_imp_vend = 0;
                                     foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "'"))
                                     {
-                                        total_uni_vend += Convert.ToDouble(row["unidades"].ToString());
+                                        total_uni_vend += SafeDouble(row["unidades"].ToString());
                                         if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                            total_imp_vend += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                            total_imp_vend += SafeDouble(row["totusd"].ToString().Trim());
                                         if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                            total_imp_vend += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                            total_imp_vend += SafeDouble(row["totmn"].ToString().Trim());
                                     }
 
                                     dataGridView1.Rows.Insert(coun + 2, "", "*** TOTAL POR VENDEDOR : " + total_uni_vend.ToString("###,###,###,###"), "", total_imp_vend.ToString("###,###,###,###.00"));
@@ -22951,11 +22951,11 @@ namespace Reporte_total_vtas
                                         total_linea_unidades = 0; total_linea_importe = 0;
                                         foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                         {
-                                            total_linea_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                            total_linea_unidades += SafeDouble(row["unidades"].ToString());
                                             if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                                total_linea_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                                total_linea_importe += SafeDouble(row["totusd"].ToString().Trim());
                                             if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                                total_linea_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                                total_linea_importe += SafeDouble(row["totmn"].ToString().Trim());
                                         }
                                         dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                         dataGridView1.Rows[coun].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -22964,11 +22964,11 @@ namespace Reporte_total_vtas
                                         total_cnte_unidades = 0; total_cnte_importe = 0;
                                         foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                         {
-                                            total_cnte_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                            total_cnte_unidades += SafeDouble(row["unidades"].ToString());
                                             if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                                total_cnte_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                                total_cnte_importe += SafeDouble(row["totusd"].ToString().Trim());
                                             if (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "PESOS")
-                                                total_cnte_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                                total_cnte_importe += SafeDouble(row["totmn"].ToString().Trim());
                                         }
                                         
                                         dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR CLIENTE : " + total_cnte_unidades.ToString("###,###,###,###"), "", total_cnte_importe.ToString("###,###,###,###.00"));
@@ -22989,11 +22989,11 @@ namespace Reporte_total_vtas
                                             total_linea_unidades = 0; total_linea_importe = 0;                                        
                                             foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i - 1]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i - 1]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                             {
-                                                total_linea_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                                total_linea_unidades += SafeDouble(row["unidades"].ToString());
                                                 if ((tem.Rows[i - 1]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i - 1]["um_clave"].ToString().Trim() == "EUROS"))
-                                                    total_linea_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                                    total_linea_importe += SafeDouble(row["totusd"].ToString().Trim());
                                                 if (tem.Rows[i-1]["um_clave"].ToString().Trim() == "PESOS")
-                                                    total_linea_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                                    total_linea_importe += SafeDouble(row["totmn"].ToString().Trim());
                                             }
                                             dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                             dataGridView1.Rows[coun].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -23018,11 +23018,11 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             {
-                                total_linea_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                total_linea_unidades += SafeDouble(row["unidades"].ToString());
                                 if ((tem.Rows[i]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i]["um_clave"].ToString().Trim() == "EUROS"))
-                                    total_linea_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                    total_linea_importe += SafeDouble(row["totusd"].ToString().Trim());
                                 if (tem.Rows[i]["um_clave"].ToString().Trim() == "PESOS")
-                                    total_linea_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                    total_linea_importe += SafeDouble(row["totmn"].ToString().Trim());
                             }
                             dataGridView1.Rows.Insert(coun, "", "TOTAL POR LÍNEA: " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -23031,11 +23031,11 @@ namespace Reporte_total_vtas
                             total_cnte_unidades = 0; total_cnte_importe = 0;
                             foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i]["vendedor"].ToString().Trim()) + "' and cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "'"))
                             {
-                                total_cnte_unidades += Convert.ToDouble(row["unidades"].ToString());
+                                total_cnte_unidades += SafeDouble(row["unidades"].ToString());
                                 if ((tem.Rows[i]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i]["um_clave"].ToString().Trim() == "EUROS"))
-                                    total_cnte_importe += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                    total_cnte_importe += SafeDouble(row["totusd"].ToString().Trim());
                                 if (tem.Rows[i]["um_clave"].ToString().Trim() == "PESOS")
-                                    total_cnte_importe += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                    total_cnte_importe += SafeDouble(row["totmn"].ToString().Trim());
                             }
 
                             dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR CLIENTE : " + total_cnte_unidades.ToString("###,###,###,###"), "", total_cnte_importe.ToString("###,###,###,###.00"));
@@ -23045,11 +23045,11 @@ namespace Reporte_total_vtas
                             total_uni_vend = 0; total_imp_vend = 0;
                             foreach (DataRow row in tem.Select("um_clave = '" + tem.Rows[i]["um_clave"].ToString().Trim() + "' and vendedor = '" + Convert.ToString(tem.Rows[i]["vendedor"].ToString().Trim()) + "'"))
                             {
-                                total_uni_vend += Convert.ToDouble(row["unidades"].ToString());
+                                total_uni_vend += SafeDouble(row["unidades"].ToString());
                                 if ((tem.Rows[i]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i]["um_clave"].ToString().Trim() == "EUROS"))
-                                    total_imp_vend += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                    total_imp_vend += SafeDouble(row["totusd"].ToString().Trim());
                                 if (tem.Rows[i]["um_clave"].ToString().Trim() == "PESOS")
-                                    total_imp_vend += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                    total_imp_vend += SafeDouble(row["totmn"].ToString().Trim());
                             }
 
                             dataGridView1.Rows.Insert(coun + 2, "", "*** TOTAL POR VENDEDOR : " + total_uni_vend.ToString("###,###,###,###"), "", total_imp_vend.ToString("###,###,###,###.00"));
@@ -23066,11 +23066,11 @@ namespace Reporte_total_vtas
                             total_moneda_cajas = 0; total_moneda_imp = 0;
                             foreach (DataRow row in tem.Select("um_clave= '" + tem.Rows[i]["um_clave"].ToString().Trim() + "'"))
                             {
-                                total_moneda_cajas += Convert.ToDouble(row["unidades"].ToString().Trim());
+                                total_moneda_cajas += SafeDouble(row["unidades"].ToString().Trim());
                                 if ((tem.Rows[i]["um_clave"].ToString().Trim() == "USD") || (tem.Rows[i]["um_clave"].ToString().Trim() == "EUROS"))
-                                    total_moneda_imp += Convert.ToDouble(row["totusd"].ToString().Trim());
+                                    total_moneda_imp += SafeDouble(row["totusd"].ToString().Trim());
                                 if (tem.Rows[i]["um_clave"].ToString().Trim() == "PESOS")
-                                    total_moneda_imp += Convert.ToDouble(row["totmn"].ToString().Trim());
+                                    total_moneda_imp += SafeDouble(row["totmn"].ToString().Trim());
                             }
                             dataGridView1.Rows.Insert(coun + 3, "", "TOTAL POR MONEDA: " + total_moneda_cajas.ToString("###,###,###,###"), "", total_moneda_imp.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun+ 3].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -23087,7 +23087,7 @@ namespace Reporte_total_vtas
 
                     foreach (DataRow fila in temporal.Rows)
                     {
-                        double impor = Convert.ToDouble(fila["importe"].ToString());
+                        double impor = SafeDouble(fila["importe"].ToString());
                         double res = (impor / importe_fila) * 100;
                         fila["porcentaje"] = res.ToString("###,###,###,###.00");
                     }
@@ -23132,9 +23132,9 @@ namespace Reporte_total_vtas
                         //nomlinea = tem.Rows[i]["lin_nombre"].ToString().Trim();
                         nomlinea = tem.Rows[i]["nomli"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());
                         if (i == 0)
                         {
                             dataGridView1.Rows.Insert(coun, cliente_clave, nomb_cnte);
@@ -23149,8 +23149,8 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()).Trim() + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString()).Trim() + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr[4].ToString());
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(dr[6].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(dr[4].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(dr[6].ToString());
                                 }
                                 dataGridView1.Rows.Insert(coun, "TOTAL POR LÍNEA: ", "", total_linea_unidades.ToString("###,###,###,###.00"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                 dataGridView1.Rows[coun].DefaultCellStyle.BackColor = Color.Yellow;
@@ -23158,8 +23158,8 @@ namespace Reporte_total_vtas
                                 total_cnte_importe = 0; total_cnte_unidades = 0;
                                 foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()).Trim() + "'"))
                                 {
-                                    total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr[4].ToString());
-                                    total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr[6].ToString());
+                                    total_cnte_unidades = total_cnte_unidades + SafeDouble(dr[4].ToString());
+                                    total_cnte_importe = total_cnte_importe + SafeDouble(dr[6].ToString());
                                 }
                                 unidades_fila = unidades_fila + total_cnte_unidades;
                                 importe_fila = importe_fila + total_cnte_importe;
@@ -23180,8 +23180,8 @@ namespace Reporte_total_vtas
                                     total_linea_unidades = 0; total_linea_importe = 0;
                                     foreach (DataRow dr in tem.Select("linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString()).Trim() + "'"))
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr[4].ToString());
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(dr[6].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(dr[4].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(dr[6].ToString());
                                     }
                                     dataGridView1.Rows.Insert(coun, "TOTAL POR LÍNEA: ", "", total_linea_unidades.ToString("###,###,###,###.00"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                     dataGridView1.Rows[coun].DefaultCellStyle.BackColor = Color.Yellow;
@@ -23201,8 +23201,8 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString()).Trim() + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString()).Trim() + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(dr[4].ToString());
-                                total_linea_importe = total_linea_importe + Convert.ToDouble(dr[6].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(dr[4].ToString());
+                                total_linea_importe = total_linea_importe + SafeDouble(dr[6].ToString());
                             }
                             dataGridView1.Rows.Insert(coun, "TOTAL POR LÍNEA: ", "", total_linea_unidades.ToString("###,###,###,###.00"), "", total_linea_importe.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun].DefaultCellStyle.BackColor = Color.Yellow;
@@ -23210,8 +23210,8 @@ namespace Reporte_total_vtas
                             total_cnte_importe = 0; total_cnte_unidades = 0;
                             foreach (DataRow dr in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString()).Trim() + "'"))
                             {
-                                total_cnte_unidades = total_cnte_unidades + Convert.ToDouble(dr[4].ToString());
-                                total_cnte_importe = total_cnte_importe + Convert.ToDouble(dr[6].ToString());
+                                total_cnte_unidades = total_cnte_unidades + SafeDouble(dr[4].ToString());
+                                total_cnte_importe = total_cnte_importe + SafeDouble(dr[6].ToString());
                             }
                             coun = dataGridView1.Rows.Count;
                             dataGridView1.Rows.Insert(coun, "TOTAL POR CLIENTE: ", "", total_cnte_unidades.ToString("###,###,###,###.00"), "", total_cnte_importe.ToString("###,###,###,###.00"));
@@ -23266,9 +23266,9 @@ namespace Reporte_total_vtas
                         vendedor = tem.Rows[i]["vendedor"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
 
-                        uni1 = Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
                         if (coun == 0)
                         {
                             dataGridView1.Rows.Insert(coun, vendedor);
@@ -23414,7 +23414,7 @@ namespace Reporte_total_vtas
 
                     foreach (DataRow fila in temporal.Rows)
                     {
-                        double impor = Convert.ToDouble(fila["importe"].ToString());
+                        double impor = SafeDouble(fila["importe"].ToString());
                         double res = (impor / importe_fila) * 100;
                         fila["porcentaje"] = res.ToString("###,###,###,###.00");
                     }
@@ -23457,9 +23457,9 @@ namespace Reporte_total_vtas
                         vendedor = tem.Rows[i]["subcliente"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
 
-                        uni1 = Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
                         if (coun == 0)
                         {
                             dataGridView1.Rows.Insert(coun, cliente_clave + " - " + nomb_cnte);
@@ -23475,8 +23475,8 @@ namespace Reporte_total_vtas
                                 //total_linea_unidades = 0; total_linea_importe = 0;
                                 //foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 //{
-                                //    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["uni1"].ToString());
-                                //    total_linea_importe = total_linea_importe + Convert.ToDouble(row["sem1"].ToString());
+                                //    total_linea_unidades = total_linea_unidades + SafeDouble(row["uni1"].ToString());
+                                //    total_linea_importe = total_linea_importe + SafeDouble(row["sem1"].ToString());
                                 //}
                                 //coun = dataGridView1.Rows.Count;
                                 //dataGridView1.Rows.Insert(coun, "TOTAL POR LINEA: ", Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23485,8 +23485,8 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()) + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
                                 coun = dataGridView1.Rows.Count;
                                 dataGridView1.Rows.Insert(coun, "TOTAL POR SUBCLIENTE: ", Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23495,8 +23495,8 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
                                 coun = dataGridView1.Rows.Count;
                                 dataGridView1.Rows.Insert(coun, "TOTAL POR CLIENTE: ", Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23516,8 +23516,8 @@ namespace Reporte_total_vtas
                                     //total_linea_unidades = 0; total_linea_importe = 0;
                                     //foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     //{
-                                    //    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["uni1"].ToString());
-                                    //    total_linea_importe = total_linea_importe + Convert.ToDouble(row["sem1"].ToString());
+                                    //    total_linea_unidades = total_linea_unidades + SafeDouble(row["uni1"].ToString());
+                                    //    total_linea_importe = total_linea_importe + SafeDouble(row["sem1"].ToString());
                                     //}
                                     //coun = dataGridView1.Rows.Count;
                                     //dataGridView1.Rows.Insert(coun, "TOTAL POR LINEA: ", Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23526,8 +23526,8 @@ namespace Reporte_total_vtas
                                     total_linea_unidades = 0; total_linea_importe = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()) + "'"))
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                     }
                                     coun = dataGridView1.Rows.Count;
                                     dataGridView1.Rows.Insert(coun, "TOTAL POR SUBCLIENTE: ", Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23546,8 +23546,8 @@ namespace Reporte_total_vtas
                                     //    total_linea_unidades = 0; total_linea_importe = 0;
                                     //    foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i - 1]["subcliente"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     //    {
-                                    //        total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["uni1"].ToString());
-                                    //        total_linea_importe = total_linea_importe + Convert.ToDouble(row["sem1"].ToString());
+                                    //        total_linea_unidades = total_linea_unidades + SafeDouble(row["uni1"].ToString());
+                                    //        total_linea_importe = total_linea_importe + SafeDouble(row["sem1"].ToString());
                                     //    }
                                     //    coun = dataGridView1.Rows.Count;
                                     //    dataGridView1.Rows.Insert(coun, "TOTAL POR LINEA: ", Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23568,8 +23568,8 @@ namespace Reporte_total_vtas
                             //total_linea_unidades = 0; total_linea_importe = 0;
                             //foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i]["subcliente"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             //{
-                            //    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["uni1"].ToString());
-                            //    total_linea_importe = total_linea_importe + Convert.ToDouble(row["sem1"].ToString());
+                            //    total_linea_unidades = total_linea_unidades + SafeDouble(row["uni1"].ToString());
+                            //    total_linea_importe = total_linea_importe + SafeDouble(row["sem1"].ToString());
                             //}
                             //coun = dataGridView1.Rows.Count;
                             //dataGridView1.Rows.Insert(coun, "TOTAL POR LINEA: ", Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23578,8 +23578,8 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and subcliente = '" + Convert.ToString(tem.Rows[i]["subcliente"].ToString().Trim()) + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
-                                total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
+                                total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                             }
                             coun = dataGridView1.Rows.Count;
                             dataGridView1.Rows.Insert(coun, "TOTAL POR SUBCLIENTE: ", Convert.ToString(tem.Rows[i]["subcliente"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23588,8 +23588,8 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
                             coun = dataGridView1.Rows.Count;
                             dataGridView1.Rows.Insert(coun, "TOTAL POR CLIENTE: ", Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()), total_linea_unidades.ToString("###,###,##0"), "", total_linea_importe.ToString("###,###,##0.00"));
@@ -23612,7 +23612,7 @@ namespace Reporte_total_vtas
 
                     //foreach (DataRow fila in temporal.Rows)
                     //{
-                    //    double impor = Convert.ToDouble(fila["importe"].ToString());
+                    //    double impor = SafeDouble(fila["importe"].ToString());
                     //    double res = (impor / importe_fila) * 100;
                     //    fila["porcentaje"] = res.ToString("###,###,###,###.00");
                     //}
@@ -24290,41 +24290,41 @@ namespace Reporte_total_vtas
 
                         coun = dataGridView1.Rows.Count;
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());
                         lintotimpsem1 = lintotimpsem1 + imp1;
                         lintotunisem1 = lintotunisem1 + uni1;
                         lintotpresem1 = lintotpresem1 + pre1;
 
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][7].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][7].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
                         lintotimpsem2 = lintotimpsem2 + imp2;
                         lintotunisem2 = lintotunisem2 + uni2;
                         lintotpresem2 = lintotpresem2 + pre2;
 
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][11].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][12].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][10].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][11].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][12].ToString().Trim());
                         lintotimpsem3 = lintotimpsem3 + imp3;
                         lintotunisem3 = lintotunisem3 + uni3;
                         lintotpresem3 = lintotpresem3 + pre3;
 
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         lintotimpsem4 = lintotimpsem4 + imp4;
                         lintotunisem4 = lintotunisem4 + uni4;
                         lintotpresem4 = lintotpresem4 + pre4;
 
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][16].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][17].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][16].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][17].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][18].ToString().Trim());
                         lintotimpsem5 = lintotimpsem5 + imp5;
                         lintotunisem5 = lintotunisem5 + uni5;
                         lintotpresem5 = lintotpresem5 + pre5;
@@ -25023,52 +25023,52 @@ namespace Reporte_total_vtas
                         coun = dataGridView1.Rows.Count;
 
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());                        
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());                        
 
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][7].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][7].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
                         
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][11].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][12].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][10].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][11].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][12].ToString().Trim());
                         
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][16].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][17].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][16].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][17].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][18].ToString().Trim());
                         
 
 
                         //semana 1
-                        /*uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i]["sem1"].ToString().Trim());
+                        /*uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i]["sem1"].ToString().Trim());
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i]["sem2"].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i]["sem2"].ToString().Trim());
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i]["sem3"].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i]["sem3"].ToString().Trim());
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i]["sem4"].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i]["sem4"].ToString().Trim());
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i]["sem5"].ToString().Trim());*/
+                        uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i]["sem5"].ToString().Trim());*/
 
                         semuni1 = Convert.ToString(uni1.ToString("###,###,###,##0")).Trim();
                         sempre1 = Convert.ToString(pre1.ToString("###,###,###,##0")).Trim();
@@ -25137,23 +25137,23 @@ namespace Reporte_total_vtas
                                 lintotpresem1 = 0; lintotpresem2 = 0; lintotpresem3 = 0; lintotpresem4 = 0; lintotpresem5 = 0;
                                 foreach (DataRow dr in tem.Select("linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
 
-                                    lintotpresem1 = lintotpresem1 + Convert.ToDouble(dr[5].ToString());
-                                    lintotpresem2 = lintotpresem2 + Convert.ToDouble(dr[8].ToString());
-                                    lintotpresem3 = lintotpresem3 + Convert.ToDouble(dr[11].ToString());
-                                    lintotpresem4 = lintotpresem4 + Convert.ToDouble(dr[14].ToString());
-                                    lintotpresem5 = lintotpresem5 + Convert.ToDouble(dr[17].ToString());
+                                    lintotpresem1 = lintotpresem1 + SafeDouble(dr[5].ToString());
+                                    lintotpresem2 = lintotpresem2 + SafeDouble(dr[8].ToString());
+                                    lintotpresem3 = lintotpresem3 + SafeDouble(dr[11].ToString());
+                                    lintotpresem4 = lintotpresem4 + SafeDouble(dr[14].ToString());
+                                    lintotpresem5 = lintotpresem5 + SafeDouble(dr[17].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[18].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[18].ToString());
                                     
                                 }
 
@@ -25288,23 +25288,23 @@ namespace Reporte_total_vtas
                             lintotpresem1 = 0; lintotpresem2 = 0; lintotpresem3 = 0; lintotpresem4 = 0; lintotpresem5 = 0;
                             foreach (DataRow dr in tem.Select("linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr[4].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr[7].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr[10].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr[13].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr[16].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr[4].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr[7].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr[10].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr[13].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr[16].ToString());
 
-                                lintotpresem1 = lintotpresem1 + Convert.ToDouble(dr[5].ToString());
-                                lintotpresem2 = lintotpresem2 + Convert.ToDouble(dr[8].ToString());
-                                lintotpresem3 = lintotpresem3 + Convert.ToDouble(dr[11].ToString());
-                                lintotpresem4 = lintotpresem4 + Convert.ToDouble(dr[14].ToString());
-                                lintotpresem5 = lintotpresem5 + Convert.ToDouble(dr[17].ToString());
+                                lintotpresem1 = lintotpresem1 + SafeDouble(dr[5].ToString());
+                                lintotpresem2 = lintotpresem2 + SafeDouble(dr[8].ToString());
+                                lintotpresem3 = lintotpresem3 + SafeDouble(dr[11].ToString());
+                                lintotpresem4 = lintotpresem4 + SafeDouble(dr[14].ToString());
+                                lintotpresem5 = lintotpresem5 + SafeDouble(dr[17].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr[6].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr[12].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr[15].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr[18].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr[6].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr[12].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr[15].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr[18].ToString());
                             }
 
                             total_linea_unidades = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -25484,37 +25484,37 @@ namespace Reporte_total_vtas
                         coun = dataGridView1.Rows.Count;                        
 
                         //semana 1
-                        uni1 = (Convert.ToString(tem.Rows[i]["uni1"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                        pre1 = (Convert.ToString(tem.Rows[i]["pre1"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                        imp1 = (Convert.ToString(tem.Rows[i]["mes1"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                        uni1 = (Convert.ToString(tem.Rows[i]["uni1"]) == "") ? 0 : SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                        pre1 = (Convert.ToString(tem.Rows[i]["pre1"]) == "") ? 0 : SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                        imp1 = (Convert.ToString(tem.Rows[i]["mes1"]) == "") ? 0 : SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                         tem.Rows[i]["uni1"] = uni1;
                         tem.Rows[i]["pre1"] = pre1;
                         tem.Rows[i]["mes1"] = imp1;
                         //semana 2                            
-                        uni2 = (Convert.ToString(tem.Rows[i]["uni2"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                        pre2 = (Convert.ToString(tem.Rows[i]["pre2"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                        imp2 = (Convert.ToString(tem.Rows[i]["mes2"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                        uni2 = (Convert.ToString(tem.Rows[i]["uni2"]) == "") ? 0 : SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                        pre2 = (Convert.ToString(tem.Rows[i]["pre2"]) == "") ? 0 : SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                        imp2 = (Convert.ToString(tem.Rows[i]["mes2"]) == "") ? 0 : SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                         tem.Rows[i]["uni2"] = uni2;
                         tem.Rows[i]["pre2"] = pre2;
                         tem.Rows[i]["mes2"] = imp2;
                         //semana 3
-                        uni3 = (Convert.ToString(tem.Rows[i]["uni3"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                        pre3 = (Convert.ToString(tem.Rows[i]["pre3"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                        imp3 = (Convert.ToString(tem.Rows[i]["mes3"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                        uni3 = (Convert.ToString(tem.Rows[i]["uni3"]) == "") ? 0 : SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                        pre3 = (Convert.ToString(tem.Rows[i]["pre3"]) == "") ? 0 : SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                        imp3 = (Convert.ToString(tem.Rows[i]["mes3"]) == "") ? 0 : SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                         tem.Rows[i]["uni3"] = uni3;
                         tem.Rows[i]["pre3"] = pre3;
                         tem.Rows[i]["mes3"] = imp3;
                         //semana 4
-                        uni4 = (Convert.ToString(tem.Rows[i]["uni4"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                        pre4 = (Convert.ToString(tem.Rows[i]["pre4"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                        imp4 = (Convert.ToString(tem.Rows[i]["mes4"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                        uni4 = (Convert.ToString(tem.Rows[i]["uni4"]) == "") ? 0 : SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                        pre4 = (Convert.ToString(tem.Rows[i]["pre4"]) == "") ? 0 : SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                        imp4 = (Convert.ToString(tem.Rows[i]["mes4"]) == "") ? 0 : SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                         tem.Rows[i]["uni4"] = uni4;
                         tem.Rows[i]["pre4"] = pre4;
                         tem.Rows[i]["mes4"] = imp4;
                         //semana 5
-                        uni5 = (Convert.ToString(tem.Rows[i]["uni5"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                        pre5 = (Convert.ToString(tem.Rows[i]["pre5"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                        imp5 = (Convert.ToString(tem.Rows[i]["mes5"]) == "") ? 0 : Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                        uni5 = (Convert.ToString(tem.Rows[i]["uni5"]) == "") ? 0 : SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                        pre5 = (Convert.ToString(tem.Rows[i]["pre5"]) == "") ? 0 : SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                        imp5 = (Convert.ToString(tem.Rows[i]["mes5"]) == "") ? 0 : SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                         tem.Rows[i]["uni5"] = uni5;
                         tem.Rows[i]["pre5"] = pre5;
                         tem.Rows[i]["mes5"] = imp5;
@@ -25586,16 +25586,16 @@ namespace Reporte_total_vtas
                                 foreach (DataRow dr in tem.Select("linea = '" + tem.Rows[i - 1]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i-1]["moneda"].ToString().Trim() + "'"))
                                 {
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
                                 }
 
 
@@ -25659,16 +25659,16 @@ namespace Reporte_total_vtas
                                 foreach (DataRow dr in tem.Select("moneda = '" + tem.Rows[i - 1]["moneda"].ToString().Trim() + "'"))
                                 {
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
                                 }
 
 
@@ -25726,16 +25726,16 @@ namespace Reporte_total_vtas
                                     foreach (DataRow dr in tem.Select("linea = '" + tem.Rows[i - 1]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i - 1]["moneda"].ToString().Trim() + "'"))
                                     {
 
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
                                     }
 
 
@@ -25839,16 +25839,16 @@ namespace Reporte_total_vtas
                             foreach (DataRow dr in tem.Select("linea = '" + tem.Rows[i]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i]["moneda"].ToString().Trim() + "'"))
                             {
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
                             }
 
 
@@ -25907,16 +25907,16 @@ namespace Reporte_total_vtas
                             foreach (DataRow dr in tem.Select("moneda = '" + tem.Rows[i]["moneda"].ToString().Trim() + "'"))
                             {
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(dr["mes1"].ToString());
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(dr["uni1"].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(dr["mes2"].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(dr["uni2"].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(dr["mes3"].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(dr["uni3"].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(dr["mes4"].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(dr["uni4"].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(dr["mes5"].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(dr["uni5"].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(dr["mes1"].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(dr["uni1"].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(dr["mes2"].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(dr["uni2"].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(dr["mes3"].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(dr["uni3"].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(dr["mes4"].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(dr["uni4"].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(dr["mes5"].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(dr["uni5"].ToString());
                             }
 
                             double TotU = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -26067,37 +26067,37 @@ namespace Reporte_total_vtas
                         coun = dataGridView1.Rows.Count;
 
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][3].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][3].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
                         lintotimpsem1 = lintotimpsem1 + imp1;
                         lintotunisem1 = lintotunisem1 + uni1;
 
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][10].ToString().Trim());
                         lintotimpsem2 = lintotimpsem2 + imp2;
                         lintotunisem2 = lintotunisem2 + uni2;
 
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         lintotimpsem3 = lintotimpsem3 + imp3;
                         lintotunisem3 = lintotunisem3 + uni3;
 
                         //semana 
-                        uni4 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][19].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][20].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][18].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][19].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][20].ToString().Trim());
                         lintotimpsem4 = lintotimpsem4 + imp4;
                         lintotunisem4 = lintotunisem4 + uni4;
 
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][23].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][24].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][25].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][23].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][24].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][25].ToString().Trim());
                         lintotimpsem5 = lintotimpsem5 + imp5;
                         lintotunisem5 = lintotunisem5 + uni5;
 
@@ -26640,40 +26640,40 @@ namespace Reporte_total_vtas
                         if (i == 0)
                         {
                             //semana 1
-                            uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                            imp1 = Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                            uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                             lintotimpsem1 = lintotimpsem1 + imp1;
                             lintotunisem1 = lintotunisem1 + uni1;
                             lintotpresem1 = lintotpresem1 + pre1;
 
                             //semana 2                            
-                            uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                            pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                            imp2 = Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                            uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                            pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                            imp2 = SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                             lintotimpsem2 = lintotimpsem2 + imp2;
                             lintotunisem2 = lintotunisem2 + uni2;
                             lintotpresem2 = lintotpresem2 + pre2;
 
                             //semana 3
-                            uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                            pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                            imp3 = Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                            uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                            pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                            imp3 = SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                             lintotimpsem3 = lintotimpsem3 + imp3;
                             lintotunisem3 = lintotunisem3 + uni3;
                             lintotpresem3 = lintotpresem3 + pre3;
 
                             //semana 4
-                            uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                            pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                            imp4 = Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                            uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                            pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                            imp4 = SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                             lintotimpsem4 = lintotimpsem4 + imp4;
                             lintotunisem4 = lintotunisem4 + uni4;
                             lintotpresem4 = lintotpresem4 + pre4;
                             //semana 5
-                            uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                            pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                            imp5 = Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                            uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                            pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                            imp5 = SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                             lintotimpsem5 = lintotimpsem5 + imp5;
                             lintotunisem5 = lintotunisem5 + uni5;
                             lintotpresem5 = lintotpresem5 + pre5;
@@ -26822,41 +26822,41 @@ namespace Reporte_total_vtas
                                 //importe_fila = 0; unidades_fila = 0;
 
                                 //semana 1
-                                uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                                pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                                imp1 = Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                                uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                                pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                                imp1 = SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                                 lintotimpsem1 = lintotimpsem1 + imp1;
                                 lintotunisem1 = lintotunisem1 + uni1;
                                 lintotpresem1 = lintotpresem1 + pre1;
 
                                 //semana 2                            
-                                uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                                pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                                imp2 = Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                                uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                                pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                                imp2 = SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                                 lintotimpsem2 = lintotimpsem2 + imp2;
                                 lintotunisem2 = lintotunisem2 + uni2;
                                 lintotpresem2 = lintotpresem2 + pre2;
 
                                 //semana 3
-                                uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                                pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                                imp3 = Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                                uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                                pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                                imp3 = SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                                 lintotimpsem3 = lintotimpsem3 + imp3;
                                 lintotunisem3 = lintotunisem3 + uni3;
                                 lintotpresem3 = lintotpresem3 + pre3;
 
                                 //semana 4
-                                uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                                pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                                imp4 = Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                                uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                                pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                                imp4 = SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                                 lintotimpsem4 = lintotimpsem4 + imp4;
                                 lintotunisem4 = lintotunisem4 + uni4;
                                 lintotpresem4 = lintotpresem4 + pre4;
 
                                 //semana 5
-                                uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                                pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                                imp5 = Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                                uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                                pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                                imp5 = SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                                 lintotimpsem5 = lintotimpsem5 + imp5;
                                 lintotunisem5 = lintotunisem5 + uni5;
                                 lintotpresem5 = lintotpresem5 + pre5;
@@ -26924,37 +26924,37 @@ namespace Reporte_total_vtas
                             else
                             {
                                 //semana 1
-                                uni1 = Convert.ToDouble(tem.Rows[i]["uni1"].ToString().Trim());
-                                pre1 = Convert.ToDouble(tem.Rows[i]["pre1"].ToString().Trim());
-                                imp1 = Convert.ToDouble(tem.Rows[i]["mes1"].ToString().Trim());
+                                uni1 = SafeDouble(tem.Rows[i]["uni1"].ToString().Trim());
+                                pre1 = SafeDouble(tem.Rows[i]["pre1"].ToString().Trim());
+                                imp1 = SafeDouble(tem.Rows[i]["mes1"].ToString().Trim());
                                 lintotimpsem1 = lintotimpsem1 + imp1;
                                 lintotunisem1 = lintotunisem1 + uni1;
                                 lintotpresem1 = lintotpresem1 + pre1;
                                 //semana 2
-                                uni2 = Convert.ToDouble(tem.Rows[i]["uni2"].ToString().Trim());
-                                pre2 = Convert.ToDouble(tem.Rows[i]["pre2"].ToString().Trim());
-                                imp2 = Convert.ToDouble(tem.Rows[i]["mes2"].ToString().Trim());
+                                uni2 = SafeDouble(tem.Rows[i]["uni2"].ToString().Trim());
+                                pre2 = SafeDouble(tem.Rows[i]["pre2"].ToString().Trim());
+                                imp2 = SafeDouble(tem.Rows[i]["mes2"].ToString().Trim());
                                 lintotimpsem2 = lintotimpsem2 + imp2;
                                 lintotunisem2 = lintotunisem2 + uni2;
                                 lintotpresem2 = lintotpresem2 + pre2;
                                 //semana 3
-                                uni3 = Convert.ToDouble(tem.Rows[i]["uni3"].ToString().Trim());
-                                pre3 = Convert.ToDouble(tem.Rows[i]["pre3"].ToString().Trim());
-                                imp3 = Convert.ToDouble(tem.Rows[i]["mes3"].ToString().Trim());
+                                uni3 = SafeDouble(tem.Rows[i]["uni3"].ToString().Trim());
+                                pre3 = SafeDouble(tem.Rows[i]["pre3"].ToString().Trim());
+                                imp3 = SafeDouble(tem.Rows[i]["mes3"].ToString().Trim());
                                 lintotimpsem3 = lintotimpsem3 + imp3;
                                 lintotunisem3 = lintotunisem3 + uni3;
                                 lintotpresem3 = lintotpresem3 + pre3;
                                 //semana 4
-                                uni4 = Convert.ToDouble(tem.Rows[i]["uni4"].ToString().Trim());
-                                pre4 = Convert.ToDouble(tem.Rows[i]["pre4"].ToString().Trim());
-                                imp4 = Convert.ToDouble(tem.Rows[i]["mes4"].ToString().Trim());
+                                uni4 = SafeDouble(tem.Rows[i]["uni4"].ToString().Trim());
+                                pre4 = SafeDouble(tem.Rows[i]["pre4"].ToString().Trim());
+                                imp4 = SafeDouble(tem.Rows[i]["mes4"].ToString().Trim());
                                 lintotimpsem4 = lintotimpsem4 + imp4;
                                 lintotunisem4 = lintotunisem4 + uni4;
                                 lintotpresem4 = lintotpresem4 + pre4;
                                 //semana 5
-                                uni5 = Convert.ToDouble(tem.Rows[i]["uni5"].ToString().Trim());
-                                pre5 = Convert.ToDouble(tem.Rows[i]["pre5"].ToString().Trim());
-                                imp5 = Convert.ToDouble(tem.Rows[i]["mes5"].ToString().Trim());
+                                uni5 = SafeDouble(tem.Rows[i]["uni5"].ToString().Trim());
+                                pre5 = SafeDouble(tem.Rows[i]["pre5"].ToString().Trim());
+                                imp5 = SafeDouble(tem.Rows[i]["mes5"].ToString().Trim());
                                 lintotimpsem5 = lintotimpsem5 + imp5;
                                 lintotunisem5 = lintotunisem5 + uni5;
                                 lintotpresem5 = lintotpresem5 + pre5;
@@ -27149,11 +27149,11 @@ namespace Reporte_total_vtas
                             tem.Rows[i][5] = "0";
                         if (tem.Rows[i][6].ToString().Trim().Length == 0)
                             tem.Rows[i][6] = "0";
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());//unidades nacionales 
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());//unidades exportación
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());//suma de nal + exp
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());//unidades nacionales 
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());//unidades exportación
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());//suma de nal + exp
                         //if(Convert.ToString(tem.Rows[i]["moneda"].ToString().Trim()) == "PESOS")
-                        //imp1 = Convert.ToDouble(tem.Rows[i][4].ToString()) * Convert.ToDouble(tem.Rows[i][5].ToString());
+                        //imp1 = SafeDouble(tem.Rows[i][4].ToString()) * SafeDouble(tem.Rows[i][5].ToString());
                         
                         
 
@@ -27187,11 +27187,11 @@ namespace Reporte_total_vtas
                                 foreach (DataRow rw in tem.Select("linea = '" + tem.Rows[i - 1]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i - 1]["moneda"].ToString().Trim() + "'"))
                                 {
                                     if (Reporte_total_vtas.resp == 'S')
-                                        total_linea_precio = total_linea_precio + Convert.ToDouble(rw[5].ToString());
+                                        total_linea_precio = total_linea_precio + SafeDouble(rw[5].ToString());
 
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(rw[4].ToString());
-                                    //total_linea_importe = total_linea_importe + (Convert.ToDouble(rw[5].ToString()) * Convert.ToDouble(rw[4].ToString()));
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(rw[6].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(rw[4].ToString());
+                                    //total_linea_importe = total_linea_importe + (SafeDouble(rw[5].ToString()) * SafeDouble(rw[4].ToString()));
+                                    total_linea_importe = total_linea_importe + SafeDouble(rw[6].ToString());
                                 }
 
                                 if (Reporte_total_vtas.resp == 'S')
@@ -27206,10 +27206,10 @@ namespace Reporte_total_vtas
                                 foreach (DataRow row in tem.Select("moneda = '" + Convert.ToString(tem.Rows[i - 1]["moneda"].ToString().Trim()) + "'"))
                                 {
                                     if (Reporte_total_vtas.resp == 'S')
-                                        total_monedas_precio = total_monedas_precio + Convert.ToDouble(row[5].ToString().Trim());
-                                    total_moneda_cajas = total_moneda_cajas + Convert.ToDouble(row[4].ToString());
-                                    //total_moneda_imp = total_moneda_imp + (Convert.ToDouble(row[5].ToString()) * Convert.ToDouble(row[4].ToString()));
-                                    total_moneda_imp = total_moneda_imp + Convert.ToDouble(row[6].ToString());
+                                        total_monedas_precio = total_monedas_precio + SafeDouble(row[5].ToString().Trim());
+                                    total_moneda_cajas = total_moneda_cajas + SafeDouble(row[4].ToString());
+                                    //total_moneda_imp = total_moneda_imp + (SafeDouble(row[5].ToString()) * SafeDouble(row[4].ToString()));
+                                    total_moneda_imp = total_moneda_imp + SafeDouble(row[6].ToString());
                                 }
                                 if (Reporte_total_vtas.resp == 'S')
                                     dataGridView1.Rows.Insert(coun, "", "TOTAL EN: " + tem.Rows[i - 1]["moneda"].ToString().Trim(), total_moneda_cajas.ToString("###,###,##0"), total_monedas_precio.ToString("###,###,##0"), total_moneda_imp.ToString("###,###,##0.00"));
@@ -27239,11 +27239,11 @@ namespace Reporte_total_vtas
                                     foreach (DataRow rw in tem.Select("linea = '" + tem.Rows[i - 1]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i - 1]["moneda"].ToString().Trim() + "'"))
                                     {
                                         if (Reporte_total_vtas.resp == 'S')
-                                            total_linea_precio = total_linea_precio + Convert.ToDouble(rw[5].ToString());
+                                            total_linea_precio = total_linea_precio + SafeDouble(rw[5].ToString());
 
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(rw[4].ToString());
-                                        //total_linea_importe = total_linea_importe + (Convert.ToDouble(rw[5].ToString()) * Convert.ToDouble(rw[4].ToString()));
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(rw[6].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(rw[4].ToString());
+                                        //total_linea_importe = total_linea_importe + (SafeDouble(rw[5].ToString()) * SafeDouble(rw[4].ToString()));
+                                        total_linea_importe = total_linea_importe + SafeDouble(rw[6].ToString());
                                     }
 
                                     if (Reporte_total_vtas.resp == 'S')
@@ -27283,11 +27283,11 @@ namespace Reporte_total_vtas
                             foreach (DataRow rw in tem.Select("linea = '" + tem.Rows[i]["linea"].ToString().Trim() + "' and moneda = '" + tem.Rows[i]["moneda"].ToString().Trim() + "'"))
                             {
                                 if (Reporte_total_vtas.resp == 'S')
-                                    total_linea_precio = total_linea_precio + Convert.ToDouble(rw[5].ToString());
+                                    total_linea_precio = total_linea_precio + SafeDouble(rw[5].ToString());
 
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(rw[4].ToString());
-                                //total_linea_importe = total_linea_importe + (Convert.ToDouble(rw[5].ToString()) * Convert.ToDouble(rw[4].ToString()));
-                                total_linea_importe = total_linea_importe + Convert.ToDouble(rw[6].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(rw[4].ToString());
+                                //total_linea_importe = total_linea_importe + (SafeDouble(rw[5].ToString()) * SafeDouble(rw[4].ToString()));
+                                total_linea_importe = total_linea_importe + SafeDouble(rw[6].ToString());
                             }
 
                             if (Reporte_total_vtas.resp == 'S')
@@ -27302,10 +27302,10 @@ namespace Reporte_total_vtas
                             foreach (DataRow row in tem.Select("moneda = '" + Convert.ToString(tem.Rows[i]["moneda"].ToString().Trim()) + "'"))
                             {
                                 if (Reporte_total_vtas.resp == 'S')
-                                    total_monedas_precio = total_monedas_precio + Convert.ToDouble(row[5].ToString().Trim());
-                                total_moneda_cajas = total_moneda_cajas + Convert.ToDouble(row[4].ToString());
-                                //total_moneda_imp = total_moneda_imp + (Convert.ToDouble(row[5].ToString()) * Convert.ToDouble(row[4].ToString()));
-                                total_moneda_imp = total_moneda_imp + Convert.ToDouble(row[6].ToString());
+                                    total_monedas_precio = total_monedas_precio + SafeDouble(row[5].ToString().Trim());
+                                total_moneda_cajas = total_moneda_cajas + SafeDouble(row[4].ToString());
+                                //total_moneda_imp = total_moneda_imp + (SafeDouble(row[5].ToString()) * SafeDouble(row[4].ToString()));
+                                total_moneda_imp = total_moneda_imp + SafeDouble(row[6].ToString());
                             }
                             if (Reporte_total_vtas.resp == 'S')
                                 dataGridView1.Rows.Insert(coun, "", "TOTAL EN: " + tem.Rows[i]["moneda"].ToString().Trim(), total_moneda_cajas.ToString("###,###,##0"), total_monedas_precio.ToString("###,###,##0.00"), total_moneda_imp.ToString("###,###,##0.00"));
@@ -27326,10 +27326,10 @@ namespace Reporte_total_vtas
                         foreach (DataRow row in tem.Rows)
                         {
                             if (Reporte_total_vtas.resp == 'S')
-                                total_monedas_precio = total_monedas_precio + Convert.ToDouble(row[5].ToString().Trim());
-                            total_moneda_cajas = total_moneda_cajas + Convert.ToDouble(row[4].ToString());
-                            //total_moneda_imp = total_moneda_imp + (Convert.ToDouble(row[5].ToString()) * Convert.ToDouble(row[4].ToString()));
-                            total_moneda_imp = total_moneda_imp + Convert.ToDouble(row[6].ToString());
+                                total_monedas_precio = total_monedas_precio + SafeDouble(row[5].ToString().Trim());
+                            total_moneda_cajas = total_moneda_cajas + SafeDouble(row[4].ToString());
+                            //total_moneda_imp = total_moneda_imp + (SafeDouble(row[5].ToString()) * SafeDouble(row[4].ToString()));
+                            total_moneda_imp = total_moneda_imp + SafeDouble(row[6].ToString());
                         }
                         dataGridView1.Rows.Insert(0, "", "TOTALES", total_cnte_unidades.ToString("###,###,###,###"), total_cnte_precio.ToString("###,###,###,##0.00"), total_cnte_importe.ToString("###,###,###,##0.00"));
                     }
@@ -27381,9 +27381,9 @@ namespace Reporte_total_vtas
                         vendedor = tem.Rows[i]["vendedor"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
 
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());//unidades nacionales 
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());//unidades exportación
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());//suma de nal + exp
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());//unidades nacionales 
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());//unidades exportación
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());//suma de nal + exp
 
                         semuni1 = uni1.ToString("###,###,###,###");
                         sempre1 = pre1.ToString("###,###,###,###.00");
@@ -27503,7 +27503,7 @@ namespace Reporte_total_vtas
 
                     foreach (DataRow fila in temporal.Rows)
                     {
-                        double impor = Convert.ToDouble(fila["cajas"].ToString()) + Convert.ToDouble(fila["importe"].ToString());
+                        double impor = SafeDouble(fila["cajas"].ToString()) + SafeDouble(fila["importe"].ToString());
                         double res = (impor / importe_fila) * 100;
                         fila["porcentaje"] = res.ToString("###,###,###,###.00");
                     }
@@ -27605,34 +27605,34 @@ namespace Reporte_total_vtas
                         nombre_subcli = tem.Rows[i]["entr_nombre"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][6].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][6].ToString().Trim());
                         lintotimpsem1 = lintotimpsem1 + imp1;
                         lintotunisem1 = lintotunisem1 + uni1;
 
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][7].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][7].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
                         lintotimpsem2 = lintotimpsem2 + imp2;
                         lintotunisem2 = lintotunisem2 + uni2;
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][11].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][12].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][10].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][11].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][12].ToString().Trim());
                         lintotimpsem3 = lintotimpsem3 + imp3;
                         lintotunisem3 = lintotunisem3 + uni3;
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         lintotimpsem4 = lintotimpsem4 + imp4;
                         lintotunisem4 = lintotunisem4 + uni4;
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][16].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][17].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][16].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][17].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][18].ToString().Trim());
                         lintotimpsem5 = lintotimpsem5 + imp5;
                         lintotunisem5 = lintotunisem5 + uni5;
 
@@ -27693,17 +27693,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 +lintotunisem2 + lintotunisem3 +lintotunisem4 + lintotunisem5;
@@ -27716,17 +27716,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27739,17 +27739,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27774,17 +27774,17 @@ namespace Reporte_total_vtas
                                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                     }
                                     lintotpresem1 = 0; lintotpresem2 = 0;
                                     lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27797,17 +27797,17 @@ namespace Reporte_total_vtas
                                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                     }
                                     lintotpresem1 = 0; lintotpresem2 = 0;
                                     lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27832,17 +27832,17 @@ namespace Reporte_total_vtas
                                         lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                         foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                                         }
                                         lintotpresem1 = 0; lintotpresem2 = 0;
                                         lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27874,17 +27874,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27897,17 +27897,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27920,17 +27920,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[4].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[7].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[10].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[16].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[4].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[7].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[10].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[13].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[16].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[6].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[12].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[15].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[18].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[6].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[12].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[15].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[18].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -27946,17 +27946,17 @@ namespace Reporte_total_vtas
                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                     foreach (DataRow row in tem.Rows)
                     {
-                        total_sem1_uni = total_sem1_uni + Convert.ToDouble(row[4].ToString());
-                        total_sem2_uni = total_sem2_uni + Convert.ToDouble(row[7].ToString());
-                        total_sem3_uni = total_sem3_uni + Convert.ToDouble(row[10].ToString());
-                        total_sem4_uni = total_sem4_uni + Convert.ToDouble(row[13].ToString());
-                        total_sem5_uni = total_sem5_uni + Convert.ToDouble(row[16].ToString());
+                        total_sem1_uni = total_sem1_uni + SafeDouble(row[4].ToString());
+                        total_sem2_uni = total_sem2_uni + SafeDouble(row[7].ToString());
+                        total_sem3_uni = total_sem3_uni + SafeDouble(row[10].ToString());
+                        total_sem4_uni = total_sem4_uni + SafeDouble(row[13].ToString());
+                        total_sem5_uni = total_sem5_uni + SafeDouble(row[16].ToString());
 
-                        total_sem1_imp = total_sem1_imp + Convert.ToDouble(row[6].ToString());
-                        total_sem2_imp = total_sem2_imp + Convert.ToDouble(row[9].ToString());
-                        total_sem3_imp = total_sem3_imp + Convert.ToDouble(row[12].ToString());
-                        total_sem4_imp = total_sem4_imp + Convert.ToDouble(row[15].ToString());
-                        total_sem5_imp = total_sem5_imp + Convert.ToDouble(row[18].ToString());
+                        total_sem1_imp = total_sem1_imp + SafeDouble(row[6].ToString());
+                        total_sem2_imp = total_sem2_imp + SafeDouble(row[9].ToString());
+                        total_sem3_imp = total_sem3_imp + SafeDouble(row[12].ToString());
+                        total_sem4_imp = total_sem4_imp + SafeDouble(row[15].ToString());
+                        total_sem5_imp = total_sem5_imp + SafeDouble(row[18].ToString());
                     }
                     total_cnte_unidades = 0; total_cnte_importe = 0;                    
                     total_cnte_unidades = total_sem1_uni + total_sem2_uni + total_sem3_uni + total_sem4_uni + total_sem5_uni;
@@ -28045,34 +28045,34 @@ namespace Reporte_total_vtas
                         coun = dataGridView1.Rows.Count;
 
                         //semana 1
-                        uni1 = Convert.ToDouble(tem.Rows[i][3].ToString().Trim());
-                        pre1 = Convert.ToDouble(tem.Rows[i][4].ToString().Trim());
-                        imp1 = Convert.ToDouble(tem.Rows[i][5].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i][3].ToString().Trim());
+                        pre1 = SafeDouble(tem.Rows[i][4].ToString().Trim());
+                        imp1 = SafeDouble(tem.Rows[i][5].ToString().Trim());
                         lintotimpsem1 = lintotimpsem1 + imp1;
                         lintotunisem1 = lintotunisem1 + uni1;
 
                         //semana 2                            
-                        uni2 = Convert.ToDouble(tem.Rows[i][8].ToString().Trim());
-                        pre2 = Convert.ToDouble(tem.Rows[i][9].ToString().Trim());
-                        imp2 = Convert.ToDouble(tem.Rows[i][10].ToString().Trim());
+                        uni2 = SafeDouble(tem.Rows[i][8].ToString().Trim());
+                        pre2 = SafeDouble(tem.Rows[i][9].ToString().Trim());
+                        imp2 = SafeDouble(tem.Rows[i][10].ToString().Trim());
                         lintotimpsem2 = lintotimpsem2 + imp2;
                         lintotunisem2 = lintotunisem2 + uni2;
                         //semana 3
-                        uni3 = Convert.ToDouble(tem.Rows[i][13].ToString().Trim());
-                        pre3 = Convert.ToDouble(tem.Rows[i][14].ToString().Trim());
-                        imp3 = Convert.ToDouble(tem.Rows[i][15].ToString().Trim());
+                        uni3 = SafeDouble(tem.Rows[i][13].ToString().Trim());
+                        pre3 = SafeDouble(tem.Rows[i][14].ToString().Trim());
+                        imp3 = SafeDouble(tem.Rows[i][15].ToString().Trim());
                         lintotimpsem3 = lintotimpsem3 + imp3;
                         lintotunisem3 = lintotunisem3 + uni3;
                         //semana 4
-                        uni4 = Convert.ToDouble(tem.Rows[i][18].ToString().Trim());
-                        pre4 = Convert.ToDouble(tem.Rows[i][19].ToString().Trim());
-                        imp4 = Convert.ToDouble(tem.Rows[i][20].ToString().Trim());
+                        uni4 = SafeDouble(tem.Rows[i][18].ToString().Trim());
+                        pre4 = SafeDouble(tem.Rows[i][19].ToString().Trim());
+                        imp4 = SafeDouble(tem.Rows[i][20].ToString().Trim());
                         lintotimpsem4 = lintotimpsem4 + imp4;
                         lintotunisem4 = lintotunisem4 + uni4;
                         //semana 5
-                        uni5 = Convert.ToDouble(tem.Rows[i][23].ToString().Trim());
-                        pre5 = Convert.ToDouble(tem.Rows[i][24].ToString().Trim());
-                        imp5 = Convert.ToDouble(tem.Rows[i][25].ToString().Trim());
+                        uni5 = SafeDouble(tem.Rows[i][23].ToString().Trim());
+                        pre5 = SafeDouble(tem.Rows[i][24].ToString().Trim());
+                        imp5 = SafeDouble(tem.Rows[i][25].ToString().Trim());
                         lintotimpsem5 = lintotimpsem5 + imp5;
                         lintotunisem5 = lintotunisem5 + uni5;
 
@@ -28144,17 +28144,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28167,17 +28167,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28190,17 +28190,17 @@ namespace Reporte_total_vtas
                                 lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "'"))
                                 {
-                                    lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                    lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                    lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                    lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                    lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                    lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                    lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                    lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                    lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                    lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                    lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                    lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                    lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                    lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                    lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                    lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                    lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                    lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                    lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                    lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                 }
                                 lintotpresem1 = 0; lintotpresem2 = 0;
                                 lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28225,17 +28225,17 @@ namespace Reporte_total_vtas
                                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                     }
                                     lintotpresem1 = 0; lintotpresem2 = 0;
                                     lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28248,17 +28248,17 @@ namespace Reporte_total_vtas
                                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "'"))
                                     {
-                                        lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                        lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                        lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                        lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                        lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                        lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                        lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                        lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                        lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                        lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                        lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                        lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                        lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                        lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                        lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                        lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                        lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                        lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                        lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                        lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                     }
                                     lintotpresem1 = 0; lintotpresem2 = 0;
                                     lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28283,17 +28283,17 @@ namespace Reporte_total_vtas
                                         lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                                         foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString().Trim()) + "'"))
                                         {
-                                            lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                            lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                            lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                            lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                            lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                            lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                            lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                            lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                            lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                            lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                            lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                            lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                            lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                            lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                            lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                            lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                            lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                            lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                            lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                            lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                                         }
                                         lintotpresem1 = 0; lintotpresem2 = 0;
                                         lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28325,17 +28325,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString().Trim()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28348,17 +28348,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "' and  subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28371,17 +28371,17 @@ namespace Reporte_total_vtas
                             lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString().Trim()) + "'"))
                             {
-                                lintotunisem1 = lintotunisem1 + Convert.ToDouble(row[3].ToString());
-                                lintotunisem2 = lintotunisem2 + Convert.ToDouble(row[8].ToString());
-                                lintotunisem3 = lintotunisem3 + Convert.ToDouble(row[13].ToString());
-                                lintotunisem4 = lintotunisem4 + Convert.ToDouble(row[18].ToString());
-                                lintotunisem5 = lintotunisem5 + Convert.ToDouble(row[23].ToString());
+                                lintotunisem1 = lintotunisem1 + SafeDouble(row[3].ToString());
+                                lintotunisem2 = lintotunisem2 + SafeDouble(row[8].ToString());
+                                lintotunisem3 = lintotunisem3 + SafeDouble(row[13].ToString());
+                                lintotunisem4 = lintotunisem4 + SafeDouble(row[18].ToString());
+                                lintotunisem5 = lintotunisem5 + SafeDouble(row[23].ToString());
 
-                                lintotimpsem1 = lintotimpsem1 + Convert.ToDouble(row[5].ToString());
-                                lintotimpsem2 = lintotimpsem2 + Convert.ToDouble(row[9].ToString());
-                                lintotimpsem3 = lintotimpsem3 + Convert.ToDouble(row[14].ToString());
-                                lintotimpsem4 = lintotimpsem4 + Convert.ToDouble(row[19].ToString());
-                                lintotimpsem5 = lintotimpsem5 + Convert.ToDouble(row[25].ToString());
+                                lintotimpsem1 = lintotimpsem1 + SafeDouble(row[5].ToString());
+                                lintotimpsem2 = lintotimpsem2 + SafeDouble(row[9].ToString());
+                                lintotimpsem3 = lintotimpsem3 + SafeDouble(row[14].ToString());
+                                lintotimpsem4 = lintotimpsem4 + SafeDouble(row[19].ToString());
+                                lintotimpsem5 = lintotimpsem5 + SafeDouble(row[25].ToString());
                             }
                             lintotpresem1 = 0; lintotpresem2 = 0;
                             lintotpresem1 = lintotunisem1 + lintotunisem2 + lintotunisem3 + lintotunisem4 + lintotunisem5;
@@ -28397,17 +28397,17 @@ namespace Reporte_total_vtas
                     lintotimpsem1 = 0; lintotimpsem2 = 0; lintotimpsem3 = 0; lintotimpsem4 = 0; lintotimpsem5 = 0;
                     foreach (DataRow row in tem.Rows)
                     {
-                        total_sem1_uni = total_sem1_uni + Convert.ToDouble(row[3].ToString());
-                        total_sem2_uni = total_sem2_uni + Convert.ToDouble(row[8].ToString());
-                        total_sem3_uni = total_sem3_uni + Convert.ToDouble(row[13].ToString());
-                        total_sem4_uni = total_sem4_uni + Convert.ToDouble(row[18].ToString());
-                        total_sem5_uni = total_sem5_uni + Convert.ToDouble(row[23].ToString());
+                        total_sem1_uni = total_sem1_uni + SafeDouble(row[3].ToString());
+                        total_sem2_uni = total_sem2_uni + SafeDouble(row[8].ToString());
+                        total_sem3_uni = total_sem3_uni + SafeDouble(row[13].ToString());
+                        total_sem4_uni = total_sem4_uni + SafeDouble(row[18].ToString());
+                        total_sem5_uni = total_sem5_uni + SafeDouble(row[23].ToString());
 
-                        total_sem1_imp = total_sem1_imp + Convert.ToDouble(row[5].ToString());
-                        total_sem2_imp = total_sem2_imp + Convert.ToDouble(row[9].ToString());
-                        total_sem3_imp = total_sem3_imp + Convert.ToDouble(row[14].ToString());
-                        total_sem4_imp = total_sem4_imp + Convert.ToDouble(row[20].ToString());
-                        total_sem5_imp = total_sem5_imp + Convert.ToDouble(row[25].ToString());
+                        total_sem1_imp = total_sem1_imp + SafeDouble(row[5].ToString());
+                        total_sem2_imp = total_sem2_imp + SafeDouble(row[9].ToString());
+                        total_sem3_imp = total_sem3_imp + SafeDouble(row[14].ToString());
+                        total_sem4_imp = total_sem4_imp + SafeDouble(row[20].ToString());
+                        total_sem5_imp = total_sem5_imp + SafeDouble(row[25].ToString());
                     }
                     total_cnte_unidades = 0; total_cnte_importe = 0;
                     total_cnte_unidades = total_sem1_uni + total_sem2_uni + total_sem3_uni + total_sem4_uni + total_sem5_uni;
@@ -28452,17 +28452,17 @@ namespace Reporte_total_vtas
                         nomlinea = tem.Rows[i]["lin_nombre"].ToString().Trim();
                         nombre_subcli = tem.Rows[i]["entr_nombre"].ToString().Trim();
                         coun = dataGridView1.Rows.Count;
-                        uni1 = Convert.ToDouble(tem.Rows[i]["unidades"].ToString().Trim());
+                        uni1 = SafeDouble(tem.Rows[i]["unidades"].ToString().Trim());
 
                         if (tipo == "NAL")
                         {
-                            imp1 = Convert.ToDouble(tem.Rows[i]["totmn"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["precmn"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["totmn"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["precmn"].ToString().Trim());
                         }
                         if (tipo == "EXP")
                         {
-                            imp1 = Convert.ToDouble(tem.Rows[i]["totusd"].ToString().Trim());
-                            pre1 = Convert.ToDouble(tem.Rows[i]["precusd"].ToString().Trim());
+                            imp1 = SafeDouble(tem.Rows[i]["totusd"].ToString().Trim());
+                            pre1 = SafeDouble(tem.Rows[i]["precusd"].ToString().Trim());
                         }
                         subcli = tem.Rows[i]["subcli"].ToString().Trim();
 
@@ -28483,11 +28483,11 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString()) + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                     if (tipo == "NAL")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                     if (tipo == "EXP")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
 
                                 coun = dataGridView1.Rows.Count;
@@ -28497,11 +28497,11 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString()) + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                     if (tipo == "NAL")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                     if (tipo == "EXP")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
                                 dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR SUBCLIENTE : " + tem.Rows[i - 1]["subcli"].ToString().Trim() + " " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));                                
                                 dataGridView1.Rows[coun + 1].DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
@@ -28509,11 +28509,11 @@ namespace Reporte_total_vtas
                                 total_linea_unidades = 0; total_linea_importe = 0;
                                 foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "'"))
                                 {
-                                    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                     if (tipo == "NAL")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                     if (tipo == "EXP")
-                                        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                        total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                 }
                                 dataGridView1.Rows.Insert(coun + 2, "", "*** TOTAL POR CLIENTE : " + tem.Rows[i - 1]["nombrec"].ToString().Trim() + " "+  total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                 dataGridView1.Rows[coun + 2].DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
@@ -28532,11 +28532,11 @@ namespace Reporte_total_vtas
                                     total_linea_unidades = 0; total_linea_importe = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString()) + "'"))
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                         if (tipo == "NAL")
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                         if (tipo == "EXP")
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                     }
 
                                     coun = dataGridView1.Rows.Count;
@@ -28546,11 +28546,11 @@ namespace Reporte_total_vtas
                                     total_linea_unidades = 0; total_linea_importe = 0;
                                     foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString()) + "'"))
                                     {
-                                        total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                        total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                         if (tipo == "NAL")
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                         if (tipo == "EXP")
-                                            total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                            total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                     }
                                     dataGridView1.Rows.Insert(coun + 1, "", "*** TOTAL POR SUBCLIENTE : " + tem.Rows[i - 1]["subcli"].ToString().Trim() + " " + total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                                     dataGridView1.Rows[coun + 1].DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
@@ -28587,11 +28587,11 @@ namespace Reporte_total_vtas
                                         total_linea_unidades = 0; total_linea_importe = 0;
                                         foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i - 1]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i - 1]["subcli"].ToString()) + "' and linea = '" + Convert.ToString(tem.Rows[i - 1]["linea"].ToString()) + "'"))
                                         {
-                                            total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                            total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                             if (tipo == "NAL")
-                                                total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                                total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                             if (tipo == "EXP")
-                                                total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                                total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                                         }
 
                                         coun = dataGridView1.Rows.Count;
@@ -28624,11 +28624,11 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString()) + "' and linea = '" + Convert.ToString(tem.Rows[i]["linea"].ToString()) + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                 if (tipo == "NAL")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                 if (tipo == "EXP")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                             }
 
                             coun = dataGridView1.Rows.Count;
@@ -28638,11 +28638,11 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString()) + "' and subcli = '" + Convert.ToString(tem.Rows[i]["subcli"].ToString()) + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                 if (tipo == "NAL")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                 if (tipo == "EXP")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                             }
                             dataGridView1.Rows.Insert(coun + 1, "*** TOTAL POR SUBCLIENTE : " + tem.Rows[i]["subcli"].ToString().Trim() + " " +  total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun + 1].DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
@@ -28650,11 +28650,11 @@ namespace Reporte_total_vtas
                             total_linea_unidades = 0; total_linea_importe = 0;
                             foreach (DataRow row in tem.Select("cnte = '" + Convert.ToString(tem.Rows[i]["cnte"].ToString()) + "'"))
                             {
-                                total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                                total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                                 if (tipo == "NAL")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                                 if (tipo == "EXP")
-                                    total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                                    total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                             }
                             dataGridView1.Rows.Insert(coun + 2, "", "*** TOTAL POR CLIENTE : " + tem.Rows[i]["nombrec"].ToString().Trim(), total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                             dataGridView1.Rows[coun + 2].DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
@@ -28678,11 +28678,11 @@ namespace Reporte_total_vtas
                     total_linea_unidades = 0; total_linea_importe = 0;
                     //foreach (DataRow row in tem.Rows)
                     //{
-                    //    total_linea_unidades = total_linea_unidades + Convert.ToDouble(row["unidades"].ToString());
+                    //    total_linea_unidades = total_linea_unidades + SafeDouble(row["unidades"].ToString());
                     //    if (tipo == "NAL")
-                    //        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totmn"].ToString());
+                    //        total_linea_importe = total_linea_importe + SafeDouble(row["totmn"].ToString());
                     //    if (tipo == "EXP")
-                    //        total_linea_importe = total_linea_importe + Convert.ToDouble(row["totusd"].ToString());
+                    //        total_linea_importe = total_linea_importe + SafeDouble(row["totusd"].ToString());
                     //}
                     //dataGridView1.Rows.Insert(coun + 1, "*** TOTALES : ", total_linea_unidades.ToString("###,###,###,###"), "", total_linea_importe.ToString("###,###,###,###.00"));
                     //dataGridView1.Rows[coun + 1].DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
